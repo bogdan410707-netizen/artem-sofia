@@ -1084,6 +1084,8 @@ const MOTIFS = {};
         if (!res.ok) throw new Error(res.status);
         try { localStorage.setItem(KEY, JSON.stringify({ name, phone, answer: ans, guests, wish })); } catch (err) {}
         finish(name, ans);
+        // Форма стала короче: возвращаем «Спасибо!» на экран
+        $('rsvp-done').scrollIntoView({ block: 'center', behavior: 'instant' });
       } catch (err) { say('Не получилось отправить. Проверьте интернет и попробуйте ещё раз.', 'err'); }
       finally { btn.disabled = false; }
     });
