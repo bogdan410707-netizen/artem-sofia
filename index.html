@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Свадьба Артёма и Софии</title>
+<meta name="description" content="Приглашение на русскую свадьбу Артёма и Софии. 15 августа 2027, 17:00, Павлодар, ресторан «Аристократ».">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Артём и София. Милости просимъ на свадьбу">
+<meta property="og:description" content="15 августа 2027, 17:00. Павлодар, ресторан «Аристократ».">
+<meta property="og:url" content="https://bogdan410707-netizen.github.io/artem-sofia/">
+<meta property="og:image" content="https://bogdan410707-netizen.github.io/artem-sofia/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#A30F18">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Crect width='13' height='13' rx='2' fill='%23A30F18'/%3E%3Cpath fill='%23FFF6E6' d='M6 1h1v2h2v2h2v1h1v1h-1v1H9v2H7v2H6v-2H4V8H2V7H1V6h1V5h2V3h2z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&text=%D0%90&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Monomakh&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<!--
+  КАК ПРАВИТЬ САЙТ
+  1. Фото пары: положите рядом файл couple.jpg (вертикальный, 3:4). Оно само встанет в резное окно. Пока фото нет, в окне горит свет и стоит герань.
+  2. Музыка: положите рядом music.mp3. Появится кнопка звука, музыка включится по нажатию на каравай.
+  3. История пары: блок с пометкой «ИСТОРИЯ». Каждый абзац в отдельном <p>.
+  4. Ответы гостей и фото в Telegram: файл worker.js рядом (инструкция внутри) и блок CONFIG в конце страницы.
+  5. Точная ссылка на 2ГИС: найдите «2gis.kz» и вставьте ссылку из приложения («Поделиться»).
+  6. Вся вышивка, каравай, окно и наряды нарисованы кодом, отдельных картинок не нужно.
+-->
+<style>
+/* VOICE  тёплая народная свадьба: нарядно, но без пестроты
+   IDEA   свадебный рушник, который разворачивается сверху вниз: кайма, вышитые имена, павы у древа жизни, бахрома
+   PICTURE вышитое крестом полотно во весь первый экран; дальше резное окно избы, каравай, пара в нарядах
+   COLOUR белёный лён, киноварь, чёрная нить, пшеничное золото, тёплый сруб
+   TYPE   Monomakh (устав; «А» из Yeseva One, чтобы не читалась как «Л») для заголовков + Old Standard TT для текста
+   LAYOUT полотно во всю ширину; поля цвета чередуются: лён, сруб, киноварь, лён; на телефоне своя композиция */
+:root{
+  color-scheme:light;
+  --linen:#FAF6EE; --paper:#FFFDF9; --red:#B3121B; --red-d:#8C0D15; --deep:#6A0A11;
+  --black:#2A1512; --ink:#2B1D18; --muted:#62504A; --wheat:#C98A2E; --hair:rgba(179,18,27,.32);
+  --disp:'Yeseva One','Monomakh','Old Standard TT',Georgia,serif;
+  --text:'Old Standard TT',Georgia,'Times New Roman',serif;
+  --s1:var(--red); --s2:var(--black); --s3:var(--wheat); --s4:#FFFDF9; --s5:#E9B995;
+  --gut:max(20px,5vw);
+  --weave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Cpath d='M0 .5h3M3 3.500h3' stroke='%23856B52' stroke-opacity='.075'/%3E%3Cpath d='M.5 3v3M3.500 0v3' stroke='%23856B52' stroke-opacity='.06'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--linen);-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;color:var(--ink);font:400 1.125rem/1.6 var(--text);background:var(--linen) var(--weave);overflow-x:hidden}
+@supports (overflow:clip){body{overflow-x:clip}}
+p,h1,h2,h3,figure,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+svg{display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:3px}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:12px;top:-60px;z-index:30;background:var(--paper);color:var(--red);padding:12px 18px}
+.skip:focus{top:10px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------- вышивка ---------- */
+.stitch{fill:none;stroke-width:.35;stroke-linecap:round;overflow:visible}
+.stitch .u{opacity:.8}
+.c-r{stroke:var(--s1)}.c-k{stroke:var(--s2)}.c-w{stroke:var(--s3)}.c-l{stroke:var(--s4)}.c-s{stroke:var(--s5)}
+.band-edge{height:69px;background:var(--band) repeat-x center/132px 69px}
+.on-red .band-edge{background-image:var(--bandl)}
+.hem{height:21px;background:var(--hem) repeat-x center/24px 21px}
+.fringe{height:34px;background:repeating-linear-gradient(90deg,var(--red) 0 1.5px,transparent 1.5px 6px);-webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent)}
+
+/* ---------- общее ---------- */
+.sec{padding:clamp(56px,7vw,104px) var(--gut)}
+.wrap{max-width:1120px;margin:0 auto}
+.head{text-align:center;max-width:680px;margin:0 auto clamp(30px,4vw,52px);display:flex;flex-direction:column;align-items:center;gap:10px}
+.title{font:400 clamp(2.1rem,5.2vw,3.25rem)/1.08 var(--disp);color:var(--black);text-wrap:balance}
+.head .lead{text-wrap:balance}
+.old{font:400 clamp(1.25rem,2.2vw,1.5rem)/1.25 var(--disp);color:var(--red)}
+.lead{font-size:1.25rem;line-height:1.55;text-wrap:pretty}
+.on-red{background:var(--red);color:#FFF3E8;--s1:#FFF4E2;--s2:#F3C266;--s3:#F3C266;--s4:#FFF4E2}
+.on-red .title{color:#fff}
+.on-red .old{color:#F8D48C}
+.btn{font:700 1.05rem/1.2 var(--text);text-decoration:none;color:var(--red);background:var(--paper);border:1.5px solid var(--red);border-radius:5px;padding:13px 22px;min-height:50px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;position:relative;transition:background-color .2s,color .2s}
+.btn::before{content:"";position:absolute;inset:3px;border:1px dashed var(--hair);border-radius:3px;pointer-events:none}
+.btn:active{background:#F6DAD5}
+.btn.solid{background:var(--red);color:#fff}
+.btn.solid::before{border-color:rgba(255,255,255,.5)}
+.btn.solid:active{background:var(--deep)}
+.on-red .btn{border-color:var(--paper)}
+@media (hover:hover){.btn:hover{background:#FBEAE6}.btn.solid:hover{background:var(--red-d)}}
+.btn[disabled]{opacity:.65;cursor:progress}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.link{background:none;border:0;padding:12px 4px;min-height:44px;cursor:pointer;color:inherit;font:400 1.05rem var(--text);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.sheet{background:var(--paper);color:var(--ink);--s1:var(--red);--s2:var(--black);--s3:var(--wheat);position:relative;border-radius:3px;box-shadow:0 1px 2px rgba(60,20,10,.14),0 12px 26px -16px rgba(60,20,10,.45)}
+.sheet::before{content:"";position:absolute;inset:9px;border:1.5px dashed var(--hair);border-radius:2px;pointer-events:none}
+.sheet .title{color:var(--black)}.sheet .old{color:var(--red)}
+
+/* ---------- верхняя строка ---------- */
+.bar{position:sticky;top:0;z-index:10;background:var(--red);color:#FFF6EC;box-shadow:0 1px 0 rgba(60,0,0,.35)}
+.bar-in{max-width:1240px;margin:0 auto;padding:0 max(14px,2.2vw);height:58px;display:flex;align-items:center;gap:6px}
+.mono{font:400 clamp(1.2rem,4.6vw,1.5rem)/1 var(--disp);text-decoration:none;margin-right:auto;padding:13px 6px;white-space:nowrap}
+.bar nav{display:flex}
+.bar nav a{text-decoration:none;padding:12px;font-size:1.02rem;line-height:1.2;white-space:nowrap}
+@media (hover:hover){.bar nav a:hover{text-decoration:underline;text-underline-offset:5px}}
+.bar .go{background:#FFF8EE;color:var(--red);font-weight:700;border-radius:4px;padding:11px 16px;text-decoration:none;white-space:nowrap;line-height:1.2;margin-left:6px}
+.ic{width:44px;height:44px;flex:none;border:0;background:none;color:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sound .x{display:none}.sound.off .w{display:none}.sound.off .x{display:inline}
+#menu-btn{display:none}
+@media (max-width:939px){
+  #menu-btn{display:flex;order:3}
+  .bar nav{display:none;position:absolute;left:0;right:0;top:58px;background:var(--red-d);flex-direction:column;padding:6px 0 14px;box-shadow:0 16px 24px -12px rgba(50,0,0,.6)}
+  .bar.open nav{display:flex}
+  .bar nav a{padding:13px 22px;font-size:1.15rem}
+}
+
+/* ---------- первый экран ---------- */
+.hero{--cell:min(calc((100vw - 64px)/163),calc((100svh - 432px)/72),7.2px);position:relative;text-align:center;min-height:calc(100svh - 58px);display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(120% 80% at 50% 20%,rgba(255,255,255,.9),rgba(255,255,255,0) 60%)}
+.hero .band-edge{flex:none}
+.hero-in{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.2svh,24px);padding:clamp(14px,2.4svh,28px) 20px clamp(10px,2svh,24px)}
+.hero .old{font-size:clamp(1.5rem,2.6vw,2rem)}
+.names{display:flex;align-items:flex-end;justify-content:center;gap:calc(5*var(--cell))}
+.hero .stitch{width:calc(var(--w)*var(--cell));height:calc(var(--h)*var(--cell));flex:none}
+.names .and{margin-bottom:calc(4*var(--cell))}
+.panel{width:100%;display:flex;justify-content:center}
+.facts{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,60px);width:min(100%,960px)}
+.fact b{display:block;font:400 clamp(1.5rem,2.5vw,2.1rem)/1.15 var(--disp);color:var(--black)}
+.fact span{font-size:1.15rem;color:var(--muted)}
+.fact:first-child{text-align:right}.fact:last-child{text-align:left}
+.loaf-btn{background:none;border:0;padding:0 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font:inherit;color:inherit}
+.loaf-btn .loaf{width:clamp(150px,20svh,210px);aspect-ratio:400/276;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+@media (hover:hover){.loaf-btn:hover .loaf{transform:translateY(-4px) rotate(-1.5deg)}}
+.loaf-btn:active .loaf{transform:scale(.96)}
+.loaf-btn span{font:700 1.1rem/1.2 var(--text);color:var(--red);border-bottom:1.5px dashed var(--red);padding-bottom:3px;white-space:nowrap}
+.sound-hint{font-style:italic;color:var(--muted);font-size:1rem;margin-top:-4px}
+.sew .stitch{animation:sew 1.7s steps(60) both}
+.sew .panel .stitch{animation-duration:2.2s;animation-name:sewmid}
+@keyframes sew{from{clip-path:inset(-5% 100% -5% 0)}to{clip-path:inset(-5% 0 -5% 0)}}
+@keyframes sewmid{from{clip-path:inset(0 50% 0 50%)}to{clip-path:inset(0 0 0 0)}}
+@media (max-width:719px),(max-width:1000px) and (orientation:portrait){
+  .hero{--cell:max(3.4px,min(calc((100vw - 40px)/83),calc((100svh - 446px)/102),8px))}
+  .hero-in{gap:clamp(8px,1.6svh,18px);padding:clamp(10px,1.8svh,22px) 12px 16px}
+  .names{flex-wrap:wrap;align-items:center;gap:calc(2.4*var(--cell)) calc(4*var(--cell))}
+  .names svg:first-child{margin:0 20%}
+  .names .and{margin:calc(4*var(--cell)) 0 0}
+  .panel{--cell:max(3.2px,min(calc((100vw - 20px)/95),calc((100svh - 446px)/102),8px));width:calc(95*var(--cell));max-width:100%;overflow:hidden}
+  .hero .band-edge{height:46px;background-size:88px 46px}
+  .facts{grid-template-columns:repeat(2,minmax(0,auto));justify-content:center;gap:6px clamp(16px,6vw,40px)}
+  .loaf-btn{grid-column:1/-1;order:3}
+  .fact,.fact:first-child,.fact:last-child{text-align:center}
+  .fact b{font-size:1.22rem;white-space:nowrap}
+  .fact span{font-size:1rem;display:block;line-height:1.3}
+  .loaf-btn .loaf{width:clamp(96px,17svh,176px)}
+  .hero .old{font-size:clamp(1.25rem,5.8vw,1.6rem)}
+}
+@media (max-width:719px) and (max-height:700px){.hero .band-edge{height:30px;background-size:58px 30px}.loaf-btn{gap:0}}
+
+/* ---------- приглашение: сруб и окно ---------- */
+.hut{position:relative;padding:clamp(48px,6vw,88px) var(--gut);background:
+  linear-gradient(180deg,rgba(40,14,4,.5),rgba(40,14,4,0) 130px),
+  repeating-linear-gradient(180deg,#5B3013 0 3px,#7B4720 9px,#A9692F 30px,#B87739 46px,#A4652E 62px,#7F4A21 80px,#5B3013 86px 88px)}
+.hut::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;background:repeating-linear-gradient(181deg,transparent 0 11px,rgba(50,20,5,.35) 11px 12px,transparent 12px 27px,rgba(255,215,160,.22) 27px 28px)}
+.hut-in{position:relative;z-index:1;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,72px);align-items:center}
+.win{position:relative;width:min(84%,410px);margin:0 auto;aspect-ratio:440/680}
+.win>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.win .pic{position:absolute;left:18.18%;top:30.15%;width:63.64%;height:54.7%;overflow:hidden;background:#3a1a0c}
+.win .pic svg,.win .pic img{width:100%;height:100%;display:block;object-fit:cover}
+.letter{padding:clamp(34px,4vw,54px) clamp(26px,3.6vw,52px);display:flex;flex-direction:column;gap:16px}
+.letter .title{font-size:clamp(2rem,4.2vw,2.9rem)}
+.letter h3{font:400 1.6rem/1.2 var(--disp);color:var(--red);padding-top:22px;border-top:1.5px dashed var(--hair);margin-top:8px}
+.letter .sign{font:400 1.6rem/1.2 var(--disp);color:var(--red);text-align:right}
+@media (max-width:879px){.hut-in{grid-template-columns:minmax(0,1fr)}.win{width:min(82%,380px)}.shut{display:none}}
+
+/* ---------- дата ---------- */
+.when{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(30px,5vw,80px);align-items:center}
+.bigdate{font:400 clamp(6.5rem,17vw,12.5rem)/.84 var(--disp);color:#fff;display:flex;align-items:flex-end;gap:.12em;margin:clamp(24px,3vw,40px) 0 26px}
+.bigdate span{font-size:clamp(1.8rem,4.4vw,3.1rem);line-height:1.02;padding-bottom:.05em}
+.when .lead{font-size:1.4rem}
+.annal{font-style:italic;color:#FBDCC4;margin-bottom:22px}
+.cal{padding:34px clamp(20px,3vw,38px) 30px;text-align:center}
+.cal h3{font:400 1.7rem/1.1 var(--disp);color:var(--red);margin-bottom:14px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:2px;font-variant-numeric:lining-nums tabular-nums}
+.cal-grid span{height:42px;display:flex;align-items:center;justify-content:center;font-size:1.12rem;position:relative}
+.cal-grid .wd{font-size:.95rem;color:var(--muted);height:30px}
+.cal-grid .we{color:var(--red)}
+.cal-grid .day{color:#fff;font-weight:700;font-size:1.25rem;z-index:1}
+.cal-grid .day svg{position:absolute;left:50%;top:50%;width:62px;height:56px;transform:translate(-50%,-47%);z-index:-1;animation:beat 2.4s ease-in-out infinite}
+@keyframes beat{0%,60%,100%{transform:translate(-50%,-47%) scale(1)}30%{transform:translate(-50%,-47%) scale(1.09)}}
+.count{margin-top:clamp(34px,4vw,56px);padding-top:30px;border-top:1.5px dashed rgba(255,240,220,.5);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px}
+.count-title{font:400 clamp(1.5rem,2.6vw,2rem)/1.2 var(--disp);color:#F8D48C}
+.count-row{display:grid;grid-template-columns:repeat(4,auto);text-align:center}
+.count-row div{padding:0 clamp(6px,2.2vw,30px)}
+.count-row div+div{border-left:1.5px dashed rgba(255,240,220,.4)}
+.count-row b{display:block;font:400 clamp(2.1rem,5.4vw,3.4rem)/1.05 var(--disp);color:#fff;font-variant-numeric:lining-nums tabular-nums}
+.count-row span{font-size:1.02rem;color:#FBDCC4}
+@media (max-width:819px){.when{grid-template-columns:minmax(0,1fr)}.count{justify-content:center;text-align:center}.count-row{width:100%;grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* ---------- место ---------- */
+.place{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(30px,5vw,80px);align-items:center}
+.place .stitch{width:100%;max-width:500px;height:auto;margin:0 auto}
+.place-name{font:400 clamp(2.4rem,6vw,4rem)/1 var(--disp);color:var(--red);margin:6px 0 14px}
+.place .addr{font-size:1.35rem;margin-bottom:8px}
+.place .hint{color:var(--muted);max-width:30em;margin-bottom:22px;text-wrap:pretty}
+@media (max-width:759px){.place{grid-template-columns:minmax(0,1fr)}.place .stitch{max-width:330px}}
+
+/* ---------- программа ---------- */
+.prog-bg{background:#F2E8D8 var(--weave)}
+.program{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px;position:relative}
+.program::before{content:"";position:absolute;left:0;right:0;top:63px;height:21px;background:var(--hem) repeat-x center/24px 21px}
+.program li{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center}
+.medal{width:148px;height:148px;display:grid;place-items:center;position:relative;margin-bottom:14px}
+.medal::before{content:"";position:absolute;inset:20px;background:var(--paper);border:2px solid var(--red);outline:1.5px dashed var(--hair);outline-offset:-9px;transform:rotate(45deg);box-shadow:0 10px 18px -10px rgba(60,20,10,.5)}
+.medal svg{position:relative;width:76px;height:76px}
+.program time{font:400 2.6rem/1 var(--disp);color:var(--red)}
+.program b{font-size:1.35rem;line-height:1.25;margin-top:8px}
+.program span{color:var(--muted);line-height:1.45;max-width:15em;text-wrap:balance}
+@media (max-width:819px){
+  .program{grid-template-columns:minmax(0,1fr);gap:18px;max-width:430px;margin:0 auto}
+  .program::before{left:36px;right:auto;top:40px;bottom:60px;height:auto;width:21px;background:var(--hemv) repeat-y center/21px 24px}
+  .program li{display:grid;grid-template-columns:94px minmax(0,1fr);column-gap:20px;text-align:left;align-items:start}
+  .medal{width:94px;height:94px;margin:0;grid-row:1/5}
+  .medal::before{inset:13px;outline-offset:-6px}
+  .medal svg{width:50px;height:50px}
+  .program time{font-size:2rem;padding-top:8px}
+  .program b{margin-top:2px}
+  .program span{max-width:none;text-wrap:pretty}
+}
+.sunset{text-align:center;margin:clamp(26px,3vw,40px) auto 0;color:var(--muted);max-width:34em;font-style:italic;text-wrap:balance}
+
+/* ---------- обряды ---------- */
+.customs{padding-block:clamp(44px,5vw,72px)}
+.rite-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,470px) minmax(0,1fr);gap:44px clamp(24px,3.4vw,54px);align-items:start}
+.rite-grid .loaf{width:100%;aspect-ratio:400/276;grid-column:2;grid-row:1/3;align-self:center;filter:drop-shadow(0 18px 18px rgba(50,0,0,.35))}
+.rite{display:flex;flex-direction:column;gap:8px}
+.rite svg{width:78px;height:78px}
+.rite h3{font:400 1.75rem/1.1 var(--disp);color:#fff}
+.rite p{line-height:1.5;color:#FFEBDD;text-wrap:pretty}
+.rite:nth-of-type(odd){text-align:right;align-items:flex-end;grid-column:1}
+.rite:nth-of-type(even){grid-column:3}
+@media (max-width:959px){
+  .rite-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 40px;align-items:start}
+  .rite-grid .loaf{grid-column:1/-1;grid-row:auto;width:min(100%,460px);margin:0 auto}
+  .rite:nth-of-type(n){grid-column:auto;text-align:left;align-items:flex-start}
+}
+@media (max-width:619px){
+  .rite-grid{grid-template-columns:minmax(0,1fr);gap:28px}
+  .rite{display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:18px;gap:4px 18px}
+  .rite svg{width:72px;height:72px;grid-row:1/3}
+  .rite h3{align-self:end}
+}
+
+/* ---------- узоры ---------- */
+.signs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.sign-card{padding:40px 22px 34px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.sign-card .stitch{height:150px;width:auto;max-width:100%}
+.sign-card h3{font:400 1.6rem/1.15 var(--disp);color:var(--red);margin:20px 0 8px}
+.sign-card p{line-height:1.5;text-wrap:pretty}
+@media (max-width:959px){.signs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:559px){.signs{grid-template-columns:minmax(0,1fr)}.sign-card .stitch{height:130px}}
+
+/* ---------- наряд ---------- */
+.dress-bg{background:#F2E8D8 var(--weave)}
+.dress{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,5vw,80px);align-items:center}
+.dress .stitch{width:100%;max-width:430px;height:auto;margin:0 auto}
+.dress .title{margin:4px 0 14px}
+.cloths{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+.cloth{display:block;text-align:center}
+.cloth i{display:block;height:150px;border-radius:2px 2px 0 0;position:relative;background:var(--c);-webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 8px) no-repeat,repeating-linear-gradient(90deg,#000 0 3px,transparent 3px 5px) bottom/100% 9px no-repeat;mask:linear-gradient(#000 0 0) top/100% calc(100% - 8px) no-repeat,repeating-linear-gradient(90deg,#000 0 3px,transparent 3px 5px) bottom/100% 9px no-repeat}
+.cloth i::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.22),rgba(255,255,255,.22) 16%,rgba(0,0,0,.12) 36%,rgba(255,255,255,.2) 55%,rgba(0,0,0,.16) 78%,rgba(255,255,255,.12)),var(--weave)}
+.cloth i::after{content:"";position:absolute;left:0;right:0;bottom:24px;height:21px;background:var(--hem) repeat-x center/24px 21px}
+.cloth.dk i::after{background-image:var(--heml)}
+.cloth span{display:block;padding-top:10px}
+@media (max-width:959px){.cloth span{font-size:.94rem}.cloths{gap:10px}}
+@media (max-width:759px){.dress{grid-template-columns:minmax(0,1fr)}.dress .stitch{max-width:300px}.cloth i{height:118px}}
+
+/* ---------- полезно знать ---------- */
+.details{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 28px}
+.details li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
+.details svg{width:92px;height:92px;margin-bottom:6px}
+.details h3{font:400 1.6rem/1.15 var(--disp);color:var(--red)}
+.details p{text-wrap:balance;line-height:1.5}
+@media (max-width:859px){.details{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:519px){.details{grid-template-columns:minmax(0,1fr);gap:26px}.details li{display:grid;grid-template-columns:76px minmax(0,1fr);column-gap:18px;gap:2px 18px;text-align:left;align-items:start}.details svg{width:76px;height:76px;grid-row:1/3;margin:0}.details h3{align-self:end}.details p{text-wrap:pretty}}
+
+/* ---------- анкета ---------- */
+.rsvp{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(30px,5vw,80px);align-items:start}
+.rsvp-say{position:sticky;top:110px;display:flex;flex-direction:column;gap:16px}
+.rsvp-say .stitch{width:min(100%,340px);height:auto;margin-top:12px}
+form{padding:clamp(36px,4vw,50px) clamp(24px,3.4vw,46px);display:flex;flex-direction:column;gap:24px}
+.field{display:flex;flex-direction:column;gap:4px}
+.field>span,legend{font:700 1rem/1.4 var(--text);color:var(--muted)}
+.field input,.field textarea{font:400 1.25rem/1.35 var(--text);color:var(--ink);background:#fff;width:100%;border:1.5px solid rgba(43,29,24,.38);border-radius:5px;padding:11px 14px}
+.field textarea{resize:vertical;min-height:84px}
+.field ::placeholder{color:#8B7970;opacity:1}
+.field input:focus,.field textarea:focus{outline:2px solid var(--red);outline-offset:1px;border-color:var(--red)}
+.field small{font-size:1rem;color:var(--muted)}
+fieldset{border:0;margin:0;padding:0}
+legend{padding:0;margin-bottom:8px}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:479px){.choices{grid-template-columns:minmax(0,1fr)}}
+.choice{position:relative;cursor:pointer}
+.choice input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.choice span{display:flex;align-items:center;justify-content:center;text-align:center;gap:10px;font-size:1.12rem;line-height:1.2;padding:13px 12px;min-height:56px;border:1.5px solid rgba(43,29,24,.38);border-radius:5px;background:#fff;transition:background-color .2s,border-color .2s}
+.choice input:checked+span{background:var(--red);border-color:var(--red);color:#fff}
+.choice input:focus-visible+span{outline:2px solid var(--red);outline-offset:3px}
+.stepper{display:flex;align-items:center;gap:16px;padding:4px 0}
+.stepper button{width:48px;height:48px;flex:none;border:1.5px solid var(--red);border-radius:5px;background:#fff;color:var(--red);font:400 1.7rem/1 var(--text);cursor:pointer;padding:0 0 3px}
+.stepper button[disabled]{opacity:.35;cursor:default}
+.stepper output{min-width:1.4em;text-align:center;font:400 2.2rem/1 var(--disp)}
+.status{font-size:1.08rem;line-height:1.4}
+.status:empty{display:none}
+.status.ok{color:#2F5E36}.status.err{color:#9A1B1B}
+.done{display:none;flex-direction:column;align-items:center;gap:12px;text-align:center;font-size:1.25rem}
+form.is-done>*:not(.done){display:none}
+form.is-done .done{display:flex}
+.done .stitch{width:120px;height:auto}
+@media (max-width:819px){.rsvp{grid-template-columns:minmax(0,1fr)}.rsvp-say{position:static}.rsvp-say .stitch{display:none}}
+
+/* ---------- фото ---------- */
+.photos{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;max-width:860px;margin:0 auto}
+.photos>.stitch{width:clamp(120px,20vw,210px);height:auto}
+.photos .title{margin-bottom:10px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:22px;margin-top:40px}
+.gallery:empty{display:none}
+.gallery img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#EADFCB;border:10px solid var(--paper);box-shadow:0 14px 26px -14px rgba(60,20,10,.5)}
+.uploader{max-width:520px;margin:34px auto 0;padding:36px 30px;display:flex;flex-direction:column;gap:18px}
+#ph-files:focus-visible+label{outline:2px solid var(--red);outline-offset:4px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px}
+.thumbs:empty{display:none}
+.thumbs li{position:relative;aspect-ratio:1;overflow:hidden;border-radius:3px;background:#EADFCB}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs button{position:absolute;top:0;right:0;width:44px;height:44px;border:0;background:none;cursor:pointer;padding:0;display:grid;place-items:center}
+.thumbs button::before{content:"×";width:28px;height:28px;border-radius:50%;background:rgba(42,21,18,.85);color:#fff;font:400 1.15rem/26px var(--text)}
+@media (max-width:559px){.photos{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}}
+
+/* ---------- конец полотенца ---------- */
+.closing{text-align:center;padding:clamp(50px,6vw,90px) 20px 0;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:14px}
+.closing .title{color:var(--red);font-size:clamp(2.8rem,8vw,5rem)}
+.closing .sign{font:400 1.7rem/1.25 var(--disp);color:var(--black)}
+.closing .panel{--cell:min(calc((100vw - 24px)/163),7.6px);margin:24px 0 30px}
+.closing .panel .stitch{width:calc(var(--w)*var(--cell));height:calc(var(--h)*var(--cell));flex:none}
+@media (max-width:719px){.closing .panel{--cell:min(calc((100vw - 24px)/95),5.4px);width:calc(95*var(--cell));overflow:hidden}}
+.foot{background:var(--red);color:#FFEBDD;padding:26px var(--gut) 38px}
+.foot-in{max-width:1120px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 40px;align-items:center;justify-content:space-between}
+.foot b{font:400 1.5rem/1.2 var(--disp);color:#fff;display:block}
+.end-cloth{background:var(--red)}
+.end-cloth .fringe{background-color:transparent;background-image:linear-gradient(var(--linen),var(--linen)),none;-webkit-mask:repeating-linear-gradient(90deg,#000 0 3px,transparent 3px 6px);mask:repeating-linear-gradient(90deg,#000 0 3px,transparent 3px 6px);height:30px}
+@media (max-width:380px){.count-row span{font-size:.92rem}.bigdate{gap:.08em}}
+</style>
+</head>
+<body>
+<a class="skip" href="#invite">Сразу к приглашению</a>
+
+<header class="bar" id="bar">
+  <div class="bar-in">
+    <a class="mono" href="#top" aria-label="Артём и София, к началу">Артём и София</a>
+    <nav id="nav" aria-label="Разделы">
+      <a href="#invite">Приглашение</a><a href="#when">Дата</a><a href="#place">Место</a><a href="#program">Программа</a><a href="#customs">Обряды</a><a href="#dress">Наряд</a><a href="#know">Полезное</a><a href="#photos">Фото</a>
+    </nav>
+    <button class="ic sound off" id="sound" type="button" hidden aria-pressed="false" aria-label="Включить музыку">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500h3.400L12 6v12l-4.600-3.500H4z"/><path class="w" d="M15.200 9.300c.9.700 1.300 1.600 1.300 2.700s-.4 2-1.300 2.700M17.700 6.900c1.600 1.300 2.400 3.100 2.400 5.100s-.8 3.800-2.400 5.100"/><path class="x" d="M15.500 9.500l5 5M20.500 9.500l-5 5"/></svg>
+    </button>
+    <a class="go" href="#rsvp-sec">Ответить</a>
+    <button class="ic" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Открыть меню"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+<!-- ======================= ПЕРВЫЙ ЭКРАН ======================= -->
+<section class="hero" id="hero" aria-label="Приглашение на свадьбу">
+  <div class="band-edge" aria-hidden="true"></div>
+  <div class="hero-in">
+    <p class="old">Милости просимъ на свадьбу</p>
+    <h1 class="vh">Артём и София</h1>
+    <div class="names" aria-hidden="true"><svg data-m="artem"></svg><svg data-m="and" class="and"></svg><svg data-m="sofia"></svg></div>
+    <div class="panel" aria-hidden="true"><svg data-m="panel"></svg></div>
+    <div class="facts">
+      <p class="fact"><b>15 августа 2027</b><span>воскресенье, 17:00</span></p>
+      <button class="loaf-btn" id="open" type="button"><svg class="loaf" viewBox="0 0 400 276" aria-hidden="true"><use href="#karavai"/></svg><span>Открыть приглашение</span></button>
+      <p class="fact"><b>Павлодар</b><span>ресторан «Аристократ»</span></p>
+    </div>
+    <p class="sound-hint" id="sound-hint" hidden>со звуком красивее</p>
+  </div>
+  <div class="band-edge" aria-hidden="true"></div>
+</section>
+
+<!-- ======================= ПРИГЛАШЕНИЕ ======================= -->
+<section class="hut" id="invite" aria-labelledby="h-invite">
+  <div class="hut-in">
+    <figure class="win" id="win">
+      <div class="pic"><svg id="window-scene" viewBox="0 0 280 372" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><img id="couple" alt="Артём и София" hidden></div>
+      <svg id="nalichnik" viewBox="40 0 440 680" aria-hidden="true"></svg>
+    </figure>
+    <article class="letter sheet">
+      <p class="old">Гости дорогіе!</p>
+      <h2 class="title" id="h-invite">Приглашаем вас на нашу свадьбу</h2>
+      <p class="lead">Совсем скоро мы станем семьёй. Этот день мы хотим провести <span style="white-space:nowrap">по-русски</span> широко, с караваем и самыми близкими людьми, и будем счастливы видеть вас рядом.</p>
+      <h3>Наша история</h3>
+      <!-- ИСТОРИЯ: замените абзацы своими, каждый в отдельном <p>. -->
+      <p>У каждой пары своя история. Наша началась с простой встречи, после которой нам захотелось увидеться ещё раз. А потом ещё и ещё.</p>
+      <p>Со временем мы поняли, что нам хорошо вместе в любой день: и в праздник, и в самый обычный вторник. Мы научились слышать друг друга, смеяться над одним и тем же и строить общие планы.</p>
+      <p>Теперь мы готовы сделать следующий шаг и стать семьёй. Нам очень дорого, что в этот день вы будете с нами.</p>
+      <p class="sign">Артём и София</p>
+    </article>
+  </div>
+</section>
+
+<!-- ======================= ДАТА ======================= -->
+<section class="on-red" id="when" aria-labelledby="h-when">
+  <div class="band-edge" aria-hidden="true"></div>
+  <div class="sec" style="padding-block:clamp(36px,5vw,72px)">
+    <div class="wrap">
+      <div class="when">
+        <div>
+          <h2 class="old" id="h-when">Свадьбу играемъ</h2>
+          <p class="bigdate"><b style="font-weight:400">15</b><span>августа<br>2027</span></p>
+          <p class="lead">Воскресенье, начало в&nbsp;17:00</p>
+          <p class="annal">въ лѣто 7535 отъ сотворенія міра</p>
+          <div class="btns">
+            <button class="btn" id="ics" type="button">Сохранить в календарь</button>
+            <a class="btn" id="gcal" target="_blank" rel="noopener" href="#when">Google Календарь</a>
+          </div>
+        </div>
+        <div class="cal sheet">
+          <h3>Август 2027</h3>
+          <div class="cal-grid" id="cal" role="img" aria-label="Календарь на август 2027 года, отмечено воскресенье 15 августа"></div>
+        </div>
+      </div>
+      <div class="count" id="count">
+        <p class="count-title" id="count-title">До нашего дня</p>
+        <div class="count-row" role="timer" aria-labelledby="count-title">
+          <div><b id="cd-d">0</b><span id="cl-d">дней</span></div><div><b id="cd-h">0</b><span id="cl-h">часов</span></div><div><b id="cd-m">0</b><span id="cl-m">минут</span></div><div><b id="cd-s">0</b><span id="cl-s">секунд</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="band-edge" aria-hidden="true"></div>
+</section>
+
+<!-- ======================= МЕСТО ======================= -->
+<section class="sec" id="place" aria-labelledby="h-place">
+  <div class="wrap place">
+    <svg data-m="terem" aria-hidden="true"></svg>
+    <div>
+      <h2 class="title" id="h-place">Место праздника</h2>
+      <p style="margin-top:16px">Ресторан</p>
+      <p class="place-name">«Аристократ»</p>
+      <p class="addr" id="addr">г.&nbsp;Павлодар, ул.&nbsp;Лермонтова,&nbsp;100</p>
+      <p class="hint">Главный вход со стороны улицы, первый этаж. Парковка рядом с&nbsp;рестораном.</p>
+      <div class="btns">
+        <a class="btn solid" target="_blank" rel="noopener" href="https://2gis.kz/pavlodar/search/%D0%9B%D0%B5%D1%80%D0%BC%D0%BE%D0%BD%D1%82%D0%BE%D0%B2%D0%B0%20100">Посмотреть в 2ГИС</a>
+        <a class="btn" target="_blank" rel="noopener" href="https://yandex.kz/maps/?text=%D0%9F%D0%B0%D0%B2%D0%BB%D0%BE%D0%B4%D0%B0%D1%80%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%9B%D0%B5%D1%80%D0%BC%D0%BE%D0%BD%D1%82%D0%BE%D0%B2%D0%B0%2C%20100">Яндекс Карты</a>
+        <button class="btn" id="copy" type="button" aria-live="polite">Скопировать адрес</button>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="hem" aria-hidden="true"></div>
+
+<!-- ======================= ПРОГРАММА ======================= -->
+<section class="sec prog-bg" id="program" aria-labelledby="h-program">
+  <div class="wrap">
+    <div class="head"><p class="old">Пиръ на весь міръ</p><h2 class="title" id="h-program">Программа дня</h2></div>
+    <ol class="program">
+      <li><div class="medal"><svg data-m="i-house" aria-hidden="true"></svg></div><time datetime="17:00">17:00</time><b>Сбор гостей</b></li>
+      <li><div class="medal"><svg data-m="i-rings" aria-hidden="true"></svg></div><time datetime="17:30">17:30</time><b>Церемония</b><span>молодые встанут на рушник</span></li>
+      <li><div class="medal"><svg data-m="i-bread" aria-hidden="true"></svg></div><time datetime="18:30">18:30</time><b>Свадебный пир</b><span>начнём со встречи молодых караваем</span></li>
+      <li><div class="medal"><svg data-m="i-cake" aria-hidden="true"></svg></div><time datetime="22:00">22:00</time><b>Праздничный торт</b><span>и кусочек каравая каждому гостю на счастье</span></li>
+    </ol>
+    <p class="sunset">Солнце в этот день сядет около 19:20. Самый красивый свет для фотографий будет сразу после церемонии.</p>
+  </div>
+</section>
+
+<!-- ======================= ОБРЯДЫ ======================= -->
+<section class="on-red" id="customs" aria-labelledby="h-customs">
+  <div class="band-edge" aria-hidden="true"></div>
+  <div class="sec customs">
+    <div class="head"><p class="old">По старинному обычаю</p><h2 class="title" id="h-customs">Свадебные обряды</h2></div>
+    <div class="rite-grid">
+      <svg class="loaf" viewBox="0 0 400 276" aria-hidden="true"><use href="#karavai"/></svg>
+      <article class="rite"><svg data-m="i-bread" aria-hidden="true"></svg><h3>Каравай</h3><p>Родители встретят молодых пышным караваем на расшитом рушнике. Кто откусит кусок побольше, тот и будет главой семьи.</p></article>
+      <article class="rite"><svg data-m="i-sheaf" aria-hidden="true"></svg><h3>Осыпание</h3><p>На пороге молодых осыплют зерном, хмелем и монетками, чтобы в новом доме всегда был достаток.</p></article>
+      <article class="rite"><svg data-m="i-towel" aria-hidden="true"></svg><h3>Рушник</h3><p>На церемонии молодые встанут на вышитый рушник. По поверью, это дорога к долгой и мягкой семейной жизни.</p></article>
+      <article class="rite"><svg data-m="i-hearts" aria-hidden="true"></svg><h3>«Горько!»</h3><p>Кричите «Горько!» погромче, а молодые будут целоваться, пока вы считаете. Поздравить можно и по старинке: «Совѣтъ да любовь!»</p></article>
+    </div>
+  </div>
+  <div class="band-edge" aria-hidden="true"></div>
+</section>
+
+<!-- ======================= УЗОРЫ ======================= -->
+<section class="sec" id="signs" aria-labelledby="h-signs">
+  <div class="wrap">
+    <div class="head"><h2 class="title" id="h-signs">О чём говорит вышивка</h2><p class="lead">Такие узоры вышивали на русских свадебных полотенцах. У каждого своё значение.</p></div>
+    <div class="signs">
+      <article class="sign-card sheet"><svg data-m="pava" aria-hidden="true"></svg><h3>Пава</h3><p>Птица счастья и любви. Две павы у одного древа: жених и невеста.</p></article>
+      <article class="sign-card sheet"><svg data-m="tree" aria-hidden="true"></svg><h3>Древо жизни</h3><p>Род, который продолжается: корни, крепкий ствол и новые ветви.</p></article>
+      <article class="sign-card sheet"><svg data-m="field" aria-hidden="true"></svg><h3>Засеянное поле</h3><p>Ромб с зёрнами внутри: вспаханная земля. Пожелание достатка и большой семьи.</p></article>
+      <article class="sign-card sheet"><svg data-m="bigstar" aria-hidden="true"></svg><h3>Звезда</h3><p>Восемь лучей, как у солнца. Один из самых любимых узоров русской вышивки.</p></article>
+    </div>
+  </div>
+</section>
+<div class="hem" aria-hidden="true"></div>
+
+<!-- ======================= НАРЯД ======================= -->
+<section class="sec dress-bg" id="dress" aria-labelledby="h-dress">
+  <div class="wrap dress">
+    <svg data-m="pair" aria-hidden="true"></svg>
+    <div>
+      <p class="old">В русском стиле</p>
+      <h2 class="title" id="h-dress">Дресс-код</h2>
+      <p class="lead">Будем рады нарядам светлых тонов с красными акцентами. Вышивка, платки, сарафаны и косоворотки приветствуются, но совсем не обязательны.</p>
+      <div class="cloths" role="img" aria-label="Цвета праздника: белый, красный, пшеничный, чёрный">
+        <span class="cloth" style="--c:#FBF7EF"><i></i><span>белый</span></span>
+        <span class="cloth dk" style="--c:#B3121B"><i></i><span>красный</span></span>
+        <span class="cloth" style="--c:#DFAF62"><i></i><span>пшеничный</span></span>
+        <span class="cloth dk" style="--c:#33201B"><i></i><span>чёрный</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="hem" aria-hidden="true"></div>
+
+<!-- ======================= ПОЛЕЗНО ЗНАТЬ ======================= -->
+<section class="sec" id="know" aria-labelledby="h-know">
+  <div class="wrap">
+    <div class="head"><h2 class="title" id="h-know">Важные детали</h2></div>
+    <ul class="details">
+      <li><svg data-m="i-doll" aria-hidden="true"></svg><h3>С детьми</h3><p>Будем рады видеть вас вместе с&nbsp;детьми.</p></li>
+      <li><svg data-m="i-mail" aria-hidden="true"></svg><h3>Подарки</h3><p>Будем рады подаркам в&nbsp;конверте.</p></li>
+      <li><svg data-m="i-flower" aria-hidden="true"></svg><h3>Цветы</h3><p>Цветы по&nbsp;желанию.</p></li>
+      <li><svg data-m="i-sun" aria-hidden="true"></svg><h3>Погода</h3><p>В середине августа днём обычно около +25, а ночью свежо. Возьмите накидку или платок.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ======================= АНКЕТА ======================= -->
+<section class="on-red" id="rsvp-sec" aria-labelledby="h-rsvp">
+  <div class="band-edge" aria-hidden="true"></div>
+  <div class="sec" style="padding-block:clamp(40px,5vw,76px)">
+    <div class="wrap rsvp">
+      <div class="rsvp-say">
+        <h2 class="title" id="h-rsvp">Вы придёте?</h2>
+        <p class="lead">Пожалуйста, ответьте до&nbsp;1&nbsp;августа 2027&nbsp;года. Просим каждого гостя заполнить анкету отдельно, а&nbsp;детей указать в&nbsp;количестве гостей.</p>
+        <svg data-m="duo" aria-hidden="true"></svg>
+      </div>
+      <form id="rsvp" class="sheet" novalidate>
+        <label class="field" for="g-name"><span>Имя и фамилия</span><input type="text" id="g-name" name="name" autocomplete="name" maxlength="80" required></label>
+        <label class="field" for="g-phone"><span>Номер телефона</span><input type="tel" id="g-phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="+7 700 000 00 00" maxlength="20" required></label>
+        <fieldset><legend>Ваш ответ</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="answer" id="a-yes" value="Приду"><span>С радостью приду</span></label>
+            <label class="choice"><input type="radio" name="answer" id="a-no" value="Не приду"><span>К сожалению, не смогу</span></label>
+          </div>
+        </fieldset>
+        <div class="field" id="guests-field" hidden>
+          <span id="g-count-label">Сколько вас будет</span>
+          <div class="stepper"><button type="button" id="g-minus" aria-label="Меньше гостей">−</button><output id="g-count" aria-labelledby="g-count-label" aria-live="polite">1</output><button type="button" id="g-plus" aria-label="Больше гостей">+</button></div>
+          <small>Считая вас и детей, которые придут с вами</small>
+        </div>
+        <label class="field" for="g-wish" id="wish-field" hidden><span>Пожелания, если есть</span><textarea id="g-wish" maxlength="400" placeholder="Аллергия, детский стул, песня для танцев"></textarea></label>
+        <button class="btn solid" type="submit" id="send">Отправить ответ</button>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+        <div class="done" id="rsvp-done" role="status"><svg data-m="i-hearts" aria-hidden="true"></svg><p class="title">Спасибо!</p><p id="done-text"></p><button class="link" type="button" id="rsvp-edit">Изменить ответ</button></div>
+      </form>
+    </div>
+  </div>
+  <div class="band-edge" aria-hidden="true"></div>
+</section>
+
+<!-- ======================= ФОТО ======================= -->
+<section class="sec" id="photos" aria-labelledby="h-photos">
+  <div class="photos">
+    <svg data-m="i-camera" aria-hidden="true"></svg>
+    <div><h2 class="title" id="h-photos">Фото с праздника</h2><p class="lead" id="photos-note">В день свадьбы здесь откроется загрузка: вы сможете поделиться с нами снимками, которые сделаете на празднике.</p></div>
+  </div>
+  <div class="wrap"><div class="gallery" id="gallery"></div></div>
+  <div class="uploader sheet" id="uploader" hidden>
+    <input class="vh" type="file" id="ph-files" accept="image/*" multiple>
+    <label class="btn" for="ph-files">Выбрать фотографии</label>
+    <ul class="thumbs" id="ph-thumbs" aria-label="Выбранные фотографии"></ul>
+    <label class="field" for="ph-name" id="ph-name-field" hidden><span>Ваше имя</span><input type="text" id="ph-name" autocomplete="name" maxlength="80"></label>
+    <button class="btn solid" type="button" id="ph-send" hidden>Отправить</button>
+    <p class="status" id="ph-status" role="status" aria-live="polite"></p>
+  </div>
+</section>
+<div class="hem" aria-hidden="true"></div>
+
+<section class="closing" aria-label="До встречи">
+  <h2 class="title">Ждемъ васъ!</h2>
+  <p class="lead">Где любовь да совет, там и горя нет</p>
+  <p class="sign">С любовью, Артём и София</p>
+  <div class="panel" aria-hidden="true"><svg data-m="panel"></svg></div>
+</section>
+</main>
+<footer>
+  <div class="band-edge" aria-hidden="true"></div>
+  <div class="end-cloth"><div class="fringe" aria-hidden="true"></div></div>
+  <div class="foot"><div class="foot-in"><p><b>15 августа 2027, 17:00</b>Павлодар, ул. Лермонтова, 100, ресторан «Аристократ»</p><a class="link" href="#top">Вернуться к началу</a></div></div>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+
+<script>
+/* ======================= НАСТРОЙКИ ======================= */
+const CONFIG = {
+  // Адрес Cloudflare Worker (файл worker.js), который пересылает ответы гостей в Telegram.
+  RSVP_URL: '',
+  // Адрес Worker для фото от гостей. Пусто: тот же, что и RSVP_URL.
+  PHOTO_URL: '',
+  // Запасной путь без Telegram: номер WhatsApp только цифрами, например '77001234567'.
+  // Если RSVP_URL пуст, а номер указан, ответ гостя откроется готовым сообщением в WhatsApp.
+  WHATSAPP: '',
+  // Фото пары: файл с этим именем рядом с index.html.
+  COUPLE_PHOTO: 'couple.jpg',
+  // Музыка: файл рядом с index.html. Громкость от 0 до 1 (на iPhone её задаёт сам телефон).
+  MUSIC: 'music.mp3',
+  MUSIC_VOLUME: 0.5,
+  // Готовые фото со свадьбы: имена файлов, например ['photo1.jpg', 'photo2.jpg'].
+  PHOTOS: [],
+  // Загрузка фото гостями открывается в момент начала праздника. true, чтобы посмотреть её заранее.
+  UPLOAD_PREVIEW: false
+};
+const EVENT = {
+  title: 'Свадьба Артёма и Софии',
+  place: 'Ресторан «Аристократ», г. Павлодар, ул. Лермонтова, 100',
+  start: Date.UTC(2027, 7, 15, 12, 0, 0), // 15 августа 2027, 17:00 по Павлодару (UTC+5)
+  end: Date.UTC(2027, 7, 15, 19, 0, 0)
+};
+
+/* ======================= ВЫШИВКА: узоры крестом ======================= */
+const MOTIFS = {};
+{
+  const grid = (w, h) => {
+    const c = new Map(), g = { w, h, c };
+    g.set = (x, y, k) => { x = Math.round(x); y = Math.round(y); if (x >= 0 && y >= 0 && x < w && y < h) { if (k === '.') c.delete(y * w + x); else c.set(y * w + x, k); } return g; };
+    g.get = (x, y) => c.get(y * w + x);
+    g.rect = (x, y, rw, rh, k) => { for (let j = 0; j < rh; j++) for (let i = 0; i < rw; i++) g.set(x + i, y + j, k); return g; };
+    g.line = (x0, y0, x1, y1, k) => { const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)) || 1; for (let i = 0; i <= n; i++) g.set(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n, k); return g; };
+    g.dia = (cx, cy, r, k, fill) => { for (let y = -r; y <= r; y++) for (let x = -r; x <= r; x++) { const d = Math.abs(x) + Math.abs(y); if (fill ? d <= r : d === r) g.set(cx + x, cy + y, k); } return g; };
+    g.art = (rows, ox, oy) => { rows.forEach((s, y) => [...s].forEach((k, x) => { if (k !== '.' && k !== ' ') g.set(ox + x, oy + y, k === '_' ? '.' : k); })); return g; };
+    g.paste = (o, ox, oy, flip) => { o.c.forEach((k, i) => { const x = i % o.w, y = (i - x) / o.w; g.set(ox + (flip ? o.w - 1 - x : x), oy + y, k); }); return g; };
+    g.mir = () => { [...c].forEach(([i, k]) => { const x = i % w, y = (i - x) / w; g.set(w - 1 - x, y, k); }); return g; };
+    return g;
+  };
+  // Имена: вышитые буквы с «узелками» посередине ствола
+  const L = {
+    A: g => { for (let y = 0; y < 20; y++) { const d = y * 5 / 19; g.rect(Math.round(5 - d), y, 3, 1, 'r'); g.rect(Math.round(5 + d), y, 3, 1, 'r'); } g.rect(3, 13, 7, 2, 'r').dia(6, 13, 2, 'w', 1).set(6, 13, 'k').rect(0, 18, 4, 2, 'r').rect(9, 18, 4, 2, 'r').rect(4, 0, 5, 2, 'r'); },
+    P: g => { g.rect(1, 0, 3, 20, 'r').rect(0, 0, 8, 2, 'r').rect(8, 1, 2, 1, 'r').rect(8, 2, 3, 7, 'r').rect(8, 9, 2, 1, 'r').rect(2, 9, 6, 2, 'r').rect(0, 18, 5, 2, 'r').rect(0, 14, 5, 1, 'r').set(2, 14, 'w').set(2, 13, 'w').set(2, 15, 'w'); },
+    T: g => { g.rect(0, 0, 13, 2, 'r').rect(0, 2, 2, 3, 'r').rect(11, 2, 2, 3, 'r').set(2, 2, 'r').set(10, 2, 'r').rect(5, 0, 3, 20, 'r').rect(4, 10, 5, 1, 'r').set(6, 9, 'w').set(6, 10, 'w').set(6, 11, 'w').rect(4, 18, 5, 2, 'r'); },
+    E: g => { g.rect(1, 0, 3, 20, 'r').rect(0, 0, 11, 2, 'r').rect(9, 2, 2, 2, 'r').rect(2, 9, 6, 2, 'r').rect(7, 8, 2, 4, 'r').rect(0, 18, 11, 2, 'r').rect(9, 16, 2, 2, 'r').set(2, 9, 'w').set(2, 10, 'w'); },
+    M: g => { g.rect(0, 0, 3, 20, 'r').rect(12, 0, 3, 20, 'r'); for (let y = 0; y < 12; y++) { const d = y * 5 / 11; g.rect(Math.round(1 + d), y, 3, 1, 'r'); g.rect(Math.round(11 - d), y, 3, 1, 'r'); } g.dia(7, 12, 2, 'w', 1).set(7, 12, 'k').rect(0, 18, 4, 2, 'r').rect(11, 18, 4, 2, 'r'); },
+    S: g => { g.rect(0, 4, 3, 12, 'r').rect(1, 2, 3, 2, 'r').rect(1, 16, 3, 2, 'r').rect(3, 0, 6, 2, 'r').rect(3, 18, 6, 2, 'r').rect(8, 1, 3, 4, 'r').rect(9, 15, 2, 4, 'r').set(8, 18, 'r').rect(0, 9, 4, 2, 'r').set(1, 9, 'w').set(1, 10, 'w').rect(2, 2, 2, 1, 'r'); },
+    O: g => { g.rect(0, 4, 3, 12, 'r').rect(9, 4, 3, 12, 'r').rect(1, 2, 3, 2, 'r').rect(8, 2, 3, 2, 'r').rect(1, 16, 3, 2, 'r').rect(8, 16, 3, 2, 'r').rect(3, 0, 6, 2, 'r').rect(3, 18, 6, 2, 'r').dia(6, 10, 2, 'w', 1).set(6, 10, 'k').set(1, 10, 'w').set(10, 10, 'w'); },
+    F: g => { g.rect(6, 0, 3, 20, 'r').rect(5, 0, 5, 2, 'r').rect(5, 18, 5, 2, 'r').rect(0, 6, 3, 7, 'r').rect(12, 6, 3, 7, 'r').rect(1, 4, 5, 2, 'r').rect(9, 4, 5, 2, 'r').rect(1, 13, 5, 2, 'r').rect(9, 13, 5, 2, 'r').set(7, 8, 'w').set(7, 9, 'w').set(7, 10, 'w').set(7, 11, 'w'); },
+    I: g => { g.rect(0, 0, 3, 20, 'r').rect(10, 0, 3, 20, 'r'); for (let y = 3; y < 17; y++) g.rect(Math.round(10 - (y - 3) * 9 / 13), y, 3, 1, 'r'); g.rect(0, 0, 4, 2, 'r').rect(9, 0, 4, 2, 'r').rect(0, 18, 4, 2, 'r').rect(9, 18, 4, 2, 'r').set(6, 9, 'w').set(6, 10, 'w').set(7, 9, 'w').set(5, 10, 'w'); },
+    Y: g => { g.rect(7, 0, 3, 20, 'r').rect(3, 0, 8, 2, 'r').rect(1, 1, 2, 1, 'r').rect(0, 2, 3, 7, 'r').rect(1, 9, 2, 1, 'r').rect(3, 9, 6, 2, 'r').rect(6, 18, 5, 2, 'r'); for (let y = 11; y < 20; y++) g.rect(Math.round(5 - (y - 11) * 4 / 8), y, 3, 1, 'r'); g.rect(0, 18, 4, 2, 'r').set(8, 14, 'w').set(8, 13, 'w').set(8, 15, 'w'); }
+  };
+  const LW = { A: 13, P: 11, T: 13, E: 11, M: 15, S: 11, O: 12, F: 15, I: 13, Y: 11 };
+  const word = s => {
+    const g = grid([...s].reduce((a, c) => a + LW[c] + 2, -2), 24); let x = 0;
+    for (const c of s) { const l = grid(LW[c], 20); L[c](l); g.paste(l, x, 4); if (c === 'E') g.rect(x + 2, 0, 2, 2, 'w').rect(x + 7, 0, 2, 2, 'w'); x += LW[c] + 2; }
+    return g;
+  };
+  const star = k => { const g = grid(13, 13); [[3], [3, 4], [3, 4, 5], [0, 1, 2, 4, 5], [1, 2, 3, 5], [2, 3, 4]].forEach((r, y) => r.forEach(x => [[x, y], [12 - x, y], [x, 12 - y], [12 - x, 12 - y]].forEach(p => g.set(p[0], p[1], 'r')))); return g.set(6, 6, k || 'k'); };
+  const field = () => {
+    const g = grid(31, 31); g.dia(15, 15, 12, 'r').dia(15, 15, 11, 'r').dia(15, 15, 8, 'k').dia(15, 15, 1, 'r', 1).set(15, 15, 'w');
+    [[-4, 0], [4, 0], [0, -4], [0, 4]].forEach(d => g.dia(15 + d[0], 15 + d[1], 1, 'r', 1).set(15 + d[0], 15 + d[1], 'w'));
+    [[-3, -3], [3, -3], [-3, 3], [3, 3]].forEach(d => g.set(15 + d[0], 15 + d[1], 'w'));
+    // крючки у ромба
+    const hook = (a, b) => { g.set(15 + a * 13, 15 + b * 13, 'r'); g.line(15 + a * 13, 15 + b * 13, 15 + a * 14, 15 + b * 14, 'r'); [1, -1].forEach(s => { g.line(15 + a * 14, 15 + b * 14, 15 + a * 14 + b * s * 3, 15 + b * 14 + a * s * 3, 'r'); g.line(15 + a * 14 + b * s * 3, 15 + b * 14 + a * s * 3, 15 + a * 12 + b * s * 3, 15 + b * 12 + a * s * 3, 'r'); g.set(15 + a * 11 + b * s * 4, 15 + b * 11 + a * s * 4, 'k'); }); };
+    hook(1, 0); hook(-1, 0); hook(0, 1); hook(0, -1);
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(d => { g.set(15 + d[0] * 8, 15 + d[1] * 8, 'r'); g.dia(15 + d[0] * 10, 15 + d[1] * 10, 1, 'r').set(15 + d[0] * 10, 15 + d[1] * 10, 'w'); });
+    return g;
+  };
+  const pava = () => {
+    const g = grid(36, 37);
+    // хвост: пять перьев веером
+    [[11, 24, 2, 23], [12, 22, 3, 14], [14, 21, 7, 7], [17, 20, 14, 3]].forEach(([x0, y0, x1, y1], i) => { g.line(x0, y0, x1, y1, 'r').line(x0 + 1, y0, x1 + 1, y1, 'r'); });
+    [[3, 22], [4, 13], [8, 6], [15, 3]].forEach(([x, y]) => { g.dia(x, y, 3, '.', 1).dia(x, y, 3, 'r').dia(x, y, 1, 'w', 1).set(x, y, 'k'); });
+    [[8, 19], [11, 14], [15, 11]].forEach(([x, y]) => g.set(x - 1, y - 1, 'k').set(x + 2, y, 'k'));
+    g.art([
+      '.........r..r..r...',
+      '..........r.r.r....',
+      '...........rrr.....',
+      '..........rrrrr....',
+      '.........rrrrrrr...',
+      '.........rrrkrrrrr.',
+      '.........rrrrrrr.r.',
+      '..........rrrrr....',
+      '..........rrrr.....',
+      '.........rkrkr.....',
+      '.........rrrrr.....',
+      '.........rrrrr.....',
+      '........rrrwrrr....'], 17, 2);
+    g.art([
+      '..............rrrwkwrr.',
+      '.............rrrrrwrrrr',
+      '...........rrrrrrrrrrrr',
+      '.........rrrwrrrwrrrwrr',
+      '.......rrrrwkwrwkwrwkwr',
+      '.....rrrwrrrwrrrwrrrwrr',
+      '....rrrwkwrrrrwrrrrrrrr',
+      '...rrrrrwrrrrwkwrrrrrr.',
+      '...rrrrrrrrrrrwrrrrrr..',
+      '.....rrrrrrrrrrrrrrr...',
+      '........rrrrrrrrrr.....',
+      '...........rrrrr.......',
+      '...........r..r........',
+      '...........r..r........',
+      '...........k..k........',
+      '...........k..k........',
+      '..........kkk.kkk......'], 9, 15);
+    // красное крыло чёрной строкой
+    g.line(15, 24, 22, 24, 'k').line(22, 24, 25, 21, 'k');
+    return g;
+  };
+  const tree = () => {
+    const g = grid(27, 43), cx = 13;
+    for (let i = 0; i < 6; i++) g.rect(cx - 1 - i * 2, 37 + i, 3 + i * 4, 1, 'r');
+    g.dia(cx, 39, 2, 'w', 1).set(cx, 39, 'k'); [[-5, 41], [5, 41], [-8, 42], [8, 42], [0, 42]].forEach(p => g.set(cx + p[0], p[1], 'w'));
+    g.rect(cx, 11, 1, 27, 'r'); g.rect(cx - 1, 28, 3, 10, 'r');
+    for (let y = 30; y < 36; y += 2) g.set(cx, y, 'w');
+    [[34, 3], [26, 3], [19, 2]].forEach(([y, r]) => {
+      [1, -1].forEach(s => { g.line(cx + s, y, cx + s * 6, y - 4, 'r').line(cx + s, y - 1, cx + s * 6, y - 5, 'r'); g.dia(cx + s * 9, y - 6, r, '.', 1).dia(cx + s * 9, y - 6, r, 'r').dia(cx + s * 9, y - 6, 1, 'w', 1).set(cx + s * 9, y - 6, 'k'); g.set(cx + s * 4, y + 1, 'k').set(cx + s * 5, y, 'k').set(cx + s * 6, y - 1, 'k').set(cx + s * 3, y - 5, 'k'); if (r === 3) g.set(cx + s * 13, y - 6, 'r'); });
+    });
+    return g.paste(star('w'), cx - 6, 0);
+  };
+  const beregina = () => {
+    const g = grid(29, 42), cx = 14;
+    for (let y = 18; y < 41; y++) { const hw = Math.round(2 + (y - 18) * 8.2 / 22); g.rect(cx - hw, y, hw * 2 + 1, 1, 'r'); }
+    for (let y = 21; y < 40; y += 6) for (let x = -12; x <= 12; x += 6) { const px = cx + x + ((y - 21) / 6 % 2 ? 3 : 0); if (g.get(px - 2, y) && g.get(px + 2, y) && g.get(px, y + 2)) g.dia(px, y, 1, 'w', 1).set(px, y, 'k'); }
+    for (let x = -10; x <= 10; x += 2) g.set(cx + x, 40, 'k');
+    g.rect(cx - 10, 41, 21, 1, 'r');
+    g.rect(cx - 3, 15, 7, 3, 'r').rect(cx - 1, 13, 3, 2, 'r').rect(cx - 3, 18, 7, 1, 'k').dia(cx, 10, 3, 'r', 1).rect(cx - 1, 9, 3, 3, 'w').set(cx, 11, 'r');
+    g.rect(cx - 3, 6, 7, 1, 'k'); [-3, 0, 3].forEach(x => g.set(cx + x, 5, 'r').set(cx + x, 4, 'r')); g.set(cx, 3, 'w').set(cx - 1, 6, 'w').set(cx + 1, 6, 'w');
+    [1, -1].forEach(s => { g.line(cx + s * 3, 15, cx + s * 8, 17, 'r').line(cx + s * 3, 16, cx + s * 8, 18, 'r').line(cx + s * 9, 17, cx + s * 9, 8, 'r').line(cx + s * 10, 17, cx + s * 10, 9, 'r').dia(cx + s * 10, 4, 3, 'r').dia(cx + s * 10, 4, 1, 'w', 1).set(cx + s * 10, 4, 'k').set(cx + s * 10, 8, 'k').set(cx + s * 8, 12, 'k').set(cx + s * 12, 12, 'k').set(cx + s * 7, 11, 'k').set(cx + s * 13, 11, 'k'); });
+    return g;
+  };
+  const panel = () => {
+    const W = 163, H = 49, g = grid(W, H), cx = 81, p = pava(), b = beregina();
+    g.paste(tree(), cx - 13, 0);
+    g.paste(p, cx - 13 - 35, 6); g.paste(p, cx + 13, 6, true);
+    g.paste(b, 1, 1); g.paste(b, W - 30, 1);
+    const sprig = (x, f) => { g.line(x, 42, x, 36, 'r').line(x, 40, x + 3 * f, 37, 'k').line(x, 40, x - 3 * f, 37, 'k').dia(x, 34, 2, 'r').set(x, 34, 'w'); };
+    sprig(cx - 40, 1); sprig(cx + 40, 1);
+    for (let x = 0; x < W; x++) { const m = Math.abs((x - cx) % 8); g.set(x, 43, 'r'); g.set(x, 48, 'r'); if (m % 8 === 4) { g.set(x, 45, 'r').set(x, 46, 'r'); } if (m === 3 || m === 5) g.set(x, 45, 'r').set(x, 46, 'r'); if (m === 4) g.set(x, 44, 'r').set(x, 47, 'r').set(x, 45, 'w').set(x, 46, 'w'); if (m === 0) g.set(x, 45, 'k').set(x, 46, 'k'); }
+    return g;
+  };
+  const terem = () => {
+    const g = grid(69, 62), cx = 34;
+    // главная башня с бочкой и маковкой
+    g.art(['.............r.r.', '.rr.........rrrr.', 'r..rr.......rrkr.', 'r.r..r......rrrww', '..r.r.r....rrrr..', 'r..r.rr...rrrr.r.', '.r.rrrrrrrrrrr...', '..rrrrrwrwrrrr...', '...rrrrrwrrrr....', '.....rrrrrrr.....', '.......kkk.......', '........k........'], cx - 8, 0);
+        [1, 1, 2].forEach((w, i) => g.rect(cx - w, 12 + i, w * 2 + 1, 1, 'r'));
+    for (let i = 0; i < 13; i++) { const w = 2 + i; g.rect(cx - w, 15 + i, w * 2 + 1, 1, 'r'); for (let x = -w + 1; x < w; x++) if ((x + i * 2 + 60) % 4 === 0 && i % 2) g.set(cx + x, 15 + i, 'w'); }
+    g.rect(cx - 15, 28, 31, 1, 'k'); for (let x = -15; x <= 15; x += 2) g.set(cx + x, 29, 'r');
+    const win = (x, y, w, h) => { g.rect(x - 1, y - 1, w + 2, h + 2, 'r').rect(x, y, w, h, 'w').rect(x + (w >> 1), y, 1, h, 'r').rect(x, y + (h >> 1), w, 1, 'r').rect(x - 2, y + h + 1, w + 4, 1, 'k'); g.set(x + (w >> 1), y - 2, 'r').set(x + (w >> 1), y - 3, 'k').rect(x - 2, y - 2, w + 4, 1, 'r'); };
+    g.rect(cx - 13, 30, 1, 28, 'r').rect(cx + 13, 30, 1, 28, 'r');
+    for (let y = 31; y < 58; y += 3) { g.rect(cx - 13, y, 27, 1, 'r'); g.set(cx - 14, y, 'k').set(cx + 14, y, 'k'); }
+    g.rect(cx - 5, 32, 11, 13, '.'); win(cx - 2, 35, 5, 7);
+    g.rect(cx - 6, 46, 13, 12, '.'); // дверь
+    g.rect(cx - 5, 47, 11, 11, 'r').rect(cx - 4, 48, 4, 10, 'k').rect(cx + 1, 48, 4, 10, 'k').set(cx - 1, 53, 'w').set(cx + 1, 53, 'w').rect(cx - 6, 46, 13, 1, 'k'); g.dia(cx, 45, 1, 'r', 1);
+    // боковые палаты
+    [-1, 1].forEach(s => {
+      const bx = cx + s * 23;
+      for (let i = 0; i < 9; i++) { const w = i + 1; g.rect(bx - w, 29 + i, w * 2 + 1, 1, 'r'); for (let x = -w + 1; x < w; x++) if ((x + i + 40) % 4 === 0 && i % 2) g.set(bx + x, 29 + i, 'w'); }
+      g.set(bx, 28, 'r').set(bx, 27, 'w').set(bx, 26, 'r').rect(bx - 10, 38, 21, 1, 'k'); for (let x = -10; x <= 10; x += 2) g.set(bx + x, 39, 'r');
+      for (let y = 40; y < 58; y += 3) { g.rect(bx - 8, y, 17, 1, 'r'); }
+      g.rect(bx + s * 8, 40, 1, 18, 'r'); g.rect(bx - 5, 42, 11, 13, '.'); win(bx - 2, 45, 5, 7);
+      g.set(bx + s * 9, 43, 'k').set(bx + s * 9, 49, 'k').set(bx + s * 9, 55, 'k');
+    });
+    g.rect(cx - 33, 58, 67, 1, 'k'); g.rect(cx - 9, 58, 19, 1, 'r').rect(cx - 8, 57, 17, 1, 'r');
+    for (let x = 0; x < 69; x++) { g.set(x, 60, x % 2 ? 'r' : '.'); if (x % 6 === 3) g.set(x, 59, 'r').set(x, 61, 'r'); if (x % 6 === 0) g.set(x, 60, 'w'); }
+    return g;
+  };
+  const pair = () => {
+    const g = grid(61, 58);
+    const her = [
+      '...........rrr...........',
+      '.........rrrwrrr.........',
+      '........rrwrkrwrr........',
+      '.......rrwrrwrrwrr.......',
+      '.......rwkrwkwrkwr.......',
+      '.......rrrrrrrrrrr.......',
+      '.......wkwkwkwkwkw.......',
+      '........sssssssss........',
+      '........skksskks.........',
+      '........ssssssss.........',
+      '........sssrrsss.........',
+      '.........ssssss..........',
+      '...........ss............'];
+    const him = [
+      '.........................',
+      '.........kkkkkkk.........',
+      '........kkkkkkkkk........',
+      '........kkkkkkkkk........',
+      '........rwrwrwrwr........',
+      '........wwwwwwwww........',
+      '........wwsssssww........',
+      '........ssssssss.........',
+      '........skksskks.........',
+      '........ssssssss.........',
+      '........ssskksss.........',
+      '.........ssssss..........',
+      '...........ss............'];
+    // она: сарафан
+    const hx = 15, mx = 45;
+    g.art(her.map(s => s.slice(0, 25)), hx - 12, 1);
+    for (let y = 14; y < 24; y++) g.rect(hx - 6, y, 13, 1, 'l');
+    for (let y = 24; y < 54; y++) { const w = Math.round(5 + (y - 24) * 8 / 29); g.rect(hx - w, y, w * 2 + 1, 1, 'r'); }
+    g.rect(hx - 4, 15, 2, 10, 'r').rect(hx + 3, 15, 2, 10, 'r').rect(hx - 4, 20, 9, 5, 'r').rect(hx - 5, 24, 11, 1, 'k');
+    for (let y = 14; y < 54; y++) if (y > 20) g.set(hx, y, y % 3 ? 'w' : 'k');
+    for (let y = 27; y < 48; y += 5) [4, -4].forEach(d => { if (y > 30) { g.dia(hx + d + (d > 0 ? 1 : -1), y, 1, 'w', 1); } });
+    for (let x = -13; x <= 13; x++) { g.set(hx + x, 51, x % 2 ? 'w' : 'r').set(hx + x, 49, 'w').set(hx + x, 53, x % 2 ? 'w' : 'k'); }
+    [1, -1].forEach(s => { for (let i = 0; i < 12; i++) g.rect(s > 0 ? hx + 6 + (i >> 2) : hx - 9 - (i >> 2), 15 + i, 4, 1, i === 2 || i === 9 ? 'r' : i === 10 ? 'k' : 'l'); g.rect(s > 0 ? hx + 9 : hx - 11, 27, 3, 2, 's'); });
+    g.rect(hx - 1, 14, 3, 1, 'r').set(hx - 2, 15, 'k').set(hx + 2, 15, 'k').set(hx, 16, 'r');
+    g.rect(hx - 5, 54, 4, 2, 'k').rect(hx + 2, 54, 4, 2, 'k');
+    // он: косоворотка
+    g.art(him, mx - 12, 1); g.set(mx + 3, 1, 'r').set(mx + 4, 1, 'r').set(mx + 4, 0, 'r');
+    for (let y = 14; y < 37; y++) { const w = y < 26 ? 7 : 8; g.rect(mx - w, y, w * 2 + 1, 1, 'l'); }
+    g.rect(mx - 2, 14, 5, 1, 'r').rect(mx + 2, 15, 2, 9, 'r'); for (let y = 16; y < 24; y += 2) g.set(mx + 2, y, 'w').set(mx + 3, y + 1, 'k');
+    g.rect(mx - 8, 26, 17, 2, 'r'); for (let x = -8; x <= 8; x += 2) g.set(mx + x, 26, 'w'); g.rect(mx - 6, 28, 2, 5, 'r').rect(mx - 6, 33, 1, 2, 'w').rect(mx - 4, 28, 1, 4, 'r').set(mx - 4, 32, 'w');
+    for (let x = -8; x <= 8; x++) g.set(mx + x, 36, x % 2 ? 'r' : 'k').set(mx + x, 34, 'r');
+    [1, -1].forEach(s => { for (let i = 0; i < 14; i++) g.rect(s > 0 ? mx + 8 + (i >> 3) : mx - 11 - (i >> 3), 15 + i, 4, 1, i === 11 ? 'r' : i === 12 ? 'k' : 'l'); g.rect(s > 0 ? mx + 10 : mx - 12, 29, 3, 2, 's'); });
+    g.rect(mx - 7, 37, 7, 10, 'k').rect(mx + 1, 37, 7, 10, 'k').rect(mx - 7, 47, 6, 8, 'r').rect(mx + 2, 47, 6, 8, 'r').rect(mx - 9, 53, 8, 3, 'r').rect(mx + 2, 53, 8, 3, 'r').rect(mx - 7, 47, 6, 1, 'w').rect(mx + 2, 47, 6, 1, 'w');
+    for (let x = 0; x < 61; x++) g.set(x, 57, x % 2 ? 'r' : '.');
+    g.art(['.rr.rr.', 'rwrrrrr', 'rrrrrrr', '.rrrrr.', '..rrr..', '...r...'], 27, 12);
+    return g;
+  };
+  const bigstar = () => {
+    const g = grid(33, 33), n = 7, c = 16;
+    for (let dy = 2; dy <= 2 * n; dy++) for (let dx = Math.max(1, dy - n); dx <= Math.min(n, dy - 1); dx++) {
+      const e = dx === Math.max(1, dy - n) || dx === Math.min(n, dy - 1) || dy === 2 * n, k = e ? 'r' : (dy === 2 * dx ? 'k' : (dx === 3 && dy === 7) || (dx === 4 && dy === 7) ? 'w' : 'r');
+      [[1, 1], [-1, 1], [1, -1], [-1, -1]].forEach(([a, b]) => g.set(c + dx * a, c + dy * b, k).set(c + dy * b, c + dx * a, k));
+    }
+    g.dia(c, c, 1, 'w', 1).set(c, c, 'k');
+    [[12, 12], [-12, 12], [12, -12], [-12, -12]].forEach(d => g.dia(c + d[0], c + d[1], 2, 'r').set(c + d[0], c + d[1], 'w'));
+    [[0, 16], [0, -16], [16, 0], [-16, 0]].forEach(d => g.set(c + d[0], c + d[1], 'k'));
+    return g;
+  };
+  const duo = () => { const g = grid(85, 43), p = pava(); g.paste(tree(), 29, 0); g.paste(p, -7, 6).paste(p, 56, 6, true); return g; };
+  const icon = (rows, mirror) => { const g = grid(mirror ? rows[0].length * 2 - 1 : rows[0].length, rows.length); g.art(rows, 0, 0); return mirror ? g.mir() : g; };
+  const ICONS = {
+    'i-house': ['..........r', '.........rr', '........rrw', '.......rrwr', '......rrwrr', '.....rrrrrr', '....rrrrrrr', '...kkkkkkkk', '...r.r.r.r.', '....r......', '....rrrrr..', '....r...r.k', '....r.w.r.k', '....r.w.r.k', '....rrrrr.k', '....r.....k', '....rrrrr.k', '..kkkkkkkkk', '..r.r.r.r.r'],
+    'i-rings': ['.........w...........', '........www..........', '.........r...........', '......rrrrrrr........', '....rrr.....rrr......', '...rr..kkkkkkkrrk....', '..rr..kk.....krkkkk..', '..r..kk.......rr..kk.', '.rr.kk........rr...kk', '.r..k..........r....k', '.r..k..........r....k', '.r..k..........r....k', '.rr.kk........rr...kk', '..r..kk.......r...kk.', '..rr..kk.....rr..kk..', '...rr..kkkkkkrkkkk...', '....rrr.....rrr......', '......rrrrrrr........'],
+    'i-bread': ['..........w', '.........ww', '..........k', '........rrr', '......rrrrr', '....rrrrwrr', '...rrrrwkwr', '..rrwrrrwrr', '.rrwkwrrrrr', '.rrrwrrrrrr', 'wrwrwrwrwrw', '.rwrwrwrwrw', '..rrrrrrrrr', '...........', 'kkkkkkkkkkk', '.r.r.r.r.r.', '.r.k.r.k.r.', '.r...r...r.'],
+    'i-cake': ['..........r', '.........rw', '..........r', '..........k', '.......rrrr', '.......rwrw', '.......rrrr', '.......rlrl', '.....kkkkkk', '.....rwrwrw', '.....rrrrrr', '.....rrlrlr', '...kkkkkkkk', '...rwrwrwrw', '...rrrrrrrr', '...rrlrlrlr', '...rrrrrrrr', '.kkkkkkkkkk', '........rrr', '......rrrrr'],
+    'i-sheaf': ['..........w', '....w....ww', '....ww...wr', '..w.wr...wr', '..ww.r..wwr', '..wr.rw..wr', 'w..r..ww.wr', 'ww..r.wr..r', '.wr.rr.r..r', '..rr.rr.r.r', '...rr.rr.rr', '....rr.rrrr', '.....rrrrrr', '......kkkkk', '......rwrwr', '......kkkkk', '.....rrrrrr', '....rr.r.rr', '...rr.r..r.', '..r..r..r.r'],
+    'i-towel': ['rrrrrrr...rrrrrrr', 'r.....rrrrr.....r', 'r...............r', 'rr.............rr', 'r.r.....r.....r.r', 'r..r...rwr...r..r', 'r...r.rwkwr.r...r', 'r....r.rwr.r....r', 'r...r...r...r...r', 'r...............r', 'rkrkrkrkrkrkrkrkr', 'r...............r', 'r..r...r...r....r', 'r.rwr.rwr.rwr...r', 'r..r...r...r....r', 'rkrkrkrkrkrkrkrkr', 'r.r.r.r.r.r.r.r.r', 'r.r.r.r.r.r.r.r.r', 'w.w.w.w.w.w.w.w.w'],
+    'i-hearts': ['...rrr...rrr.........', '..rrrrr.rrrrr........', '.rrwwrrrrrrrrr.......', '.rwwrrrrrrrrrr.......', '.rwrrrrrrrrr..kkk.kkk', '.rrrrrrrrrr.kkkkkkkkk', '..rrrrrrrr.kkwwkkkkkk', '...rrrrrrr.kwwkkkkkkk', '....rrrrrr.kwkkkkkkkk', '.....rrrrrr.kkkkkkkk.', '......rrrrr.kkkkkkk..', '.......rrr...kkkkk...', '........r.....kkk....', '...............k.....'],
+    'i-doll': ['.........rr', '.......rrrr', '......rrwrr', '.....rrrsss', '.....rrssss', '.....rrskss', '.....rrssss', '.....rrrssr', '......rrrss', '......rrrrr', '....rrwkkrr', '...rrrrrkrr', '..rrrrrrrww', '..rrwrrrwkk', '..rwkwrwkww', '..rrwrrwkww', '..rrrrrrwkk', '..rrrrrrrww', '...rrrrrrkr', '...rrwrwrwr', '....kkkkkkk'],
+    'i-mail': ['rrrrrrrrrrrrrrrrrrrrr', 'rr.................rr', 'r.rr.............rr.r', 'r...rr.........rr...r', 'r.....rr.....rr.....r', 'r.......rrrrr.......r', 'r......rr.r.rr......r', 'r.....rrrrrrrrr.....r', 'r.....rrwrrrrrr.....r', 'r.....rrrrrrrrr.....r', 'r......rrrrrrr......r', 'r...k...rrrrr...k...r', 'r..kwk...rrr...kwk..r', 'r...k.....r.....k...r', 'r...................r', 'rrrrrrrrrrrrrrrrrrrrr'],
+    'i-flower': ['..........r', '.........rr', '........rrr', '.....r..rrw', '....rrr.rwk', '...rrrrrrrw', '..rrrwrrrrr', '...rrrrr.rr', '....rrr...r', '.....r....k', '..........k', '....kk....k', '...kkkk...k', '..kwwwkk..k', '...kkkkkk.k', '.....kkkkkk', '.......kkkk', '..........k', '..........k', '........rrr'],
+    'i-sun': ['..........w', '..........w', '...w......w', '....w......', '.....w..rrr', '......rrrrr', '.....rrwwww', '....rrwwwww', '....rwwkwww', '...rrwwwwww', 'ww.rrwwwwww', '...rrwwwwww', '....rwwkwww', '....rrwwkkk', '.....rrwwww', '......rrrrr', '.....w..rrr', '....w......', '...w......w', '..........w', '..........w'],
+    'i-camera': ['.......kkkkkkk.......', '......kk.....kk......', '..rr.kk.......kk.....', 'rrrrrrrrrrrrrrrrrrrrr', 'r...................r', 'r.ww....rrrrr.....k.r', 'r.ww..rrrkkkrrr.....r', 'r....rrkk...kkrr....r', 'rr...rk..www..kr...rr', 'r.r.rrk.wwwww.krr.r.r', 'r..rrk..wwkww..krr..r', 'r.r.rrk.wwwww.krr.r.r', 'rr...rk..www..kr...rr', 'r....rrkk...kkrr....r', 'r.....rrrkkkrrr.....r', 'r.......rrrrr.......r', 'rrrrrrrrrrrrrrrrrrrrr']
+  };
+  const FULL = ['i-rings', 'i-towel', 'i-hearts', 'i-mail', 'i-camera'];
+  const and = grid(13, 13); L.I(and); // союз «и» между именами
+  const andSmall = grid(11, 17); andSmall.rect(0, 0, 2, 13, 'k').rect(8, 0, 2, 13, 'k'); for (let y = 2; y < 11; y++) andSmall.rect(Math.round(7 - (y - 2) * 6 / 8), y, 2, 1, 'k'); andSmall.rect(0, 0, 3, 1, 'k').rect(7, 0, 3, 1, 'k').rect(0, 12, 3, 1, 'k').rect(7, 12, 3, 1, 'k');
+  const andG = grid(10, 13); andG.paste(andSmall, 0, 0);
+  const make = { artem: () => word('APTEM'), sofia: () => word('SOFIY'), and: () => andG, panel, pava, tree, field, star: () => star('w'), terem, pair, duo, bigstar };
+  Object.entries(ICONS).forEach(([k, r]) => { make[k] = () => icon(r, !FULL.includes(k)); });
+
+  const paths = (g, color) => {
+    const by = {}; [...g.c.entries()].sort((a, b) => a[0] - b[0]).forEach(([i, k]) => { (by[k] = by[k] || []).push(i); });
+    return Object.entries(by).map(([k, a]) => {
+      let u = '', o = ''; for (const i of a) { const x = i % g.w, y = (i - x) / g.w; u += `M${x}.16 ${y}.84l.68-.68`; o += `M${x}.16 ${y}.16l.68.68`; }
+      const c = color ? `stroke="${color[k] || color.r}"` : `class="c-${k}"`;
+      return `<g ${c}><path ${color ? 'opacity=".7"' : 'class="u"'} d="${u}"/><path d="${o}"/></g>`;
+    }).join('');
+  };
+  const cache = {};
+  document.querySelectorAll('svg[data-m]').forEach(s => {
+    const n = s.dataset.m, g = cache[n] || (cache[n] = make[n]());
+    s.setAttribute('viewBox', `0 0 ${g.w} ${g.h}`); s.classList.add('stitch');
+    s.style.setProperty('--w', g.w); s.style.setProperty('--h', g.h); s.innerHTML = paths(g);
+  });
+  // каймы для фона
+  const uri = (g, col, w, h) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${g.w} ${g.h}" width="${w}" height="${h}" fill="none" stroke-width=".35" stroke-linecap="round">${paths(g, col)}</svg>`)}")`;
+  const band = grid(44, 23);
+  for (let x = 0; x < 44; x++) { if (x % 2 === 0) band.set(x, 0, 'r').set(x, 22, 'r'); if (x % 4 === 1) band.set(x, 2, 'k').set(x, 20, 'k'); }
+  { const s = star('w'); band.paste(s, 5, 5);
+    const r = grid(19, 19); r.dia(9, 9, 8, 'r').dia(9, 9, 5, 'k').dia(9, 9, 3, 'r').dia(9, 9, 1, 'r', 1).set(9, 9, 'w'); [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(d => r.set(9 + d[0] * 6, 9 + d[1] * 6, 'r').set(9 + d[0] * 7, 9 + d[1] * 5, 'r').set(9 + d[0] * 5, 9 + d[1] * 7, 'r')); band.paste(r, 24, 2);
+    [[0, 11], [22, 11]].forEach(([x, y]) => { band.set(x, y, 'k').set(x, y - 2, 'r').set(x, y + 2, 'r').set((x + 43) % 44, y - 4, 'r').set(x + 1, y + 4, 'r').set(x + 1, y - 4, 'r').set((x + 43) % 44, y + 4, 'r'); }); }
+  const hem = grid(8, 7); for (let x = 0; x < 8; x++) if (x % 2 === 0) hem.set(x, 0, 'r').set(x, 6, 'r'); hem.dia(3, 3, 1, 'r').set(3, 3, 'k').set(6, 3, 'r').set(7, 3, 'r').set(0, 3, 'r');
+  const hemv = grid(7, 8); hem.c.forEach((k, i) => { const x = i % 8, y = (i - x) / 8; hemv.set(y, x, k); });
+  const lt = { r: '#B3121B', k: '#2A1512', w: '#C98A2E' }, dk = { r: '#FFF2DF', k: '#F3C266', w: '#F3C266' }, st = document.documentElement.style;
+  st.setProperty('--band', uri(band, lt, 132, 69)); st.setProperty('--bandl', uri(band, dk, 132, 69));
+  st.setProperty('--hem', uri(hem, lt, 24, 21)); st.setProperty('--heml', uri(hem, dk, 24, 21)); st.setProperty('--hemv', uri(hemv, lt, 21, 24));
+}
+
+/* ======================= КАРАВАЙ, ОКНО, НАЛИЧНИК ======================= */
+{
+  const R = Math.round, PI = Math.PI;
+  // ---- каравай ----
+  let k = `<linearGradient id="kg-side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C97F35"/><stop offset="1" stop-color="#7A3D14"/></linearGradient>
+  <radialGradient id="kg-dome" cx=".4" cy=".25" r=".85"><stop offset="0" stop-color="#F9D58C"/><stop offset=".4" stop-color="#E3A04B"/><stop offset=".78" stop-color="#BE6E28"/><stop offset="1" stop-color="#8E4818"/></radialGradient>
+  <linearGradient id="kg-br" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7CE83"/><stop offset=".55" stop-color="#D98F3E"/><stop offset="1" stop-color="#96501D"/></linearGradient>
+  <linearGradient id="kg-cl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF8"/><stop offset="1" stop-color="#E4D8C4"/></linearGradient>
+  <radialGradient id="kg-sh"><stop offset="0" stop-color="#4a1a06" stop-opacity=".5"/><stop offset="1" stop-color="#4a1a06" stop-opacity="0"/></radialGradient>
+  <linearGradient id="kg-salt" x1="0" x2="1"><stop offset="0" stop-color="#B7A78E"/><stop offset=".35" stop-color="#FFF"/><stop offset="1" stop-color="#C9B89C"/></linearGradient>`;
+  let b = `<ellipse cx="200" cy="232" rx="192" ry="30" fill="url(#kg-sh)"/>`;
+  // рушник: полотно и два конца
+  const end = flip => {
+    let e = `<path d="M18 196 L92 208 L86 268 L8 254 Z" fill="url(#kg-cl)"/><path d="M18 196 L92 208 L91 216 L17 204Z" fill="#8a6a48" opacity=".18"/>`;
+    for (let r = 0; r < 5; r++) { const y0 = 216 + r * 8, c = r === 2 ? '#2A1512' : '#B3121B', dash = r === 0 || r === 4 ? '3.200 1.400' : r === 2 ? '2 4' : '4.500 3'; e += `<path d="M${14.500 - r * .95} ${y0}L${90.500 - r * .75} ${y0 + 12.300}" stroke="${c}" stroke-width="${r === 2 ? 2.4 : 3.2}" stroke-dasharray="${dash}"/>`; }
+    for (let i = 0; i < 20; i++) { const t = i / 19; e += `<path d="M${(8.500 + t * 77).toFixed(1)} ${(253 + t * 14.500).toFixed(1)}l-1 8" stroke="#B3121B" stroke-width="1.300"/>`; }
+    return `<g${flip ? ' transform="translate(400 0) scale(-1 1)"' : ''}>${e}</g>`;
+  };
+  b += end(0) + end(1) + `<path d="M14 190C60 150 340 150 386 190C392 206 340 236 200 236C60 236 8 206 14 190Z" fill="url(#kg-cl)"/><path d="M14 190C8 206 60 236 200 236C340 236 392 206 386 190C380 214 320 226 200 226C80 226 20 214 14 190Z" fill="#BFA987" opacity=".5"/><path d="M60 214C110 226 290 226 340 214" fill="none" stroke="#B3121B" stroke-width="2.200" stroke-dasharray="3.500 2.500"/>`;
+  b += `<ellipse cx="200" cy="205" rx="158" ry="26" fill="#3d1605" opacity=".3"/>`;
+  b += `<path d="M48 150C48 206 100 222 200 222C300 222 352 206 352 150Z" fill="url(#kg-side)"/>`;
+  b += `<path d="M46 150C46 70 120 34 200 34C280 34 354 70 354 150C354 186 290 204 200 204C110 204 46 186 46 150Z" fill="url(#kg-dome)"/>`;
+  b += `<path d="M86 92C110 60 150 46 190 46" fill="none" stroke="#FFF0C8" stroke-width="9" stroke-linecap="round" opacity=".38"/>`;
+  // веточки с листьями по куполу
+  const leaf = (x, y, a, s, f) => `<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><path d="M0 0C6 -9 18 -9 25 0C18 9 6 9 0 0Z" fill="${f || 'url(#kg-br)'}" stroke="#8A4517" stroke-width="1.100"/><path d="M2 0H22M8 0l4-4M8 0l4 4M14 0l4-3M14 0l4 3" stroke="#8A4517" stroke-width=".9" fill="none"/></g>`;
+  const ear = (x, y, a, s) => { let e = `<path d="M0 0H50" stroke="#9A5420" stroke-width="2"/>`; for (let i = 0; i < 6; i++) e += `<ellipse cx="${16 + i * 6}" cy="-4" rx="5.500" ry="2.900" transform="rotate(-24 ${16 + i * 6} -4)" fill="#F4C878" stroke="#8A4517" stroke-width=".8"/><ellipse cx="${16 + i * 6}" cy="4" rx="5.500" ry="2.900" transform="rotate(24 ${16 + i * 6} 4)" fill="#E7AE57" stroke="#8A4517" stroke-width=".8"/>`; return `<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})">${e}<ellipse cx="55" cy="0" rx="6" ry="2.800" fill="#F4C878" stroke="#8A4517" stroke-width=".8"/></g>`; };
+  const rose = (x, y, s, sq) => { let e = ''; for (let i = 0; i < 8; i++) e += `<ellipse cx="0" cy="-12" rx="7" ry="10" transform="rotate(${i * 45})" fill="url(#kg-br)" stroke="#8A4517" stroke-width="1"/>`; for (let i = 0; i < 6; i++) e += `<ellipse cx="0" cy="-6" rx="4.500" ry="6.500" transform="rotate(${i * 60 + 22})" fill="#F3C474" stroke="#8A4517" stroke-width=".9"/>`; return `<g transform="translate(${x} ${y}) scale(${s} ${s * (sq || .72)})">${e}<circle r="4.500" fill="#B3121B" stroke="#6A0A11" stroke-width=".8"/></g>`; };
+  b += ear(150, 96, 200, 1.05) + ear(250, 96, -20, 1.05) + ear(160, 118, 166, 1.1) + ear(240, 118, 14, 1.1);
+  b += leaf(176, 78, 215, 1.1) + leaf(224, 78, -35, 1.1) + leaf(182, 134, 130, 1.1) + leaf(218, 134, 50, 1.1) + leaf(200, 138, 90, 1);
+  b += rose(106, 134, 1.25, .78) + rose(294, 134, 1.25, .78) + rose(200, 166, 1.15, .6) + rose(148, 152, .85, .7) + rose(252, 152, .85, .7);
+  b += leaf(84, 112, 240, .8) + leaf(316, 112, -60, .8) + leaf(76, 140, 160, .75) + leaf(324, 140, 20, .75) + leaf(124, 162, 110, .75) + leaf(276, 162, 70, .75);
+  const berry = (x, y) => `<circle cx="${x}" cy="${y}" r="4.200" fill="#B3121B"/><circle cx="${x - 1.300}" cy="${y - 1.400}" r="1.200" fill="#FFC9B8"/>`;
+  b += [[126, 110], [133, 106], [130, 115], [274, 110], [267, 106], [270, 115], [176, 152], [170, 157], [224, 152], [230, 157]].map(p => berry(p[0], p[1])).join('');
+  // коса по краю
+  for (let i = 0; i <= 26; i++) { const a = PI * (i / 26), x = 200 - Math.cos(a) * 150, y = 160 + Math.sin(a) * 44, t = Math.cos(a) * 34; b += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(i % 2 ? 38 : -38) * (.4 + .6 * Math.sin(a)) - t * .6})"><ellipse rx="${(8 + 5 * Math.sin(a)).toFixed(1)}" ry="${(6.500 + 2.500 * Math.sin(a)).toFixed(1)}" fill="url(#kg-br)" stroke="#7F3F14" stroke-width="1.100"/><path d="M-6 -2.500Q0 -6 6 -2.500" fill="none" stroke="#FFE6B0" stroke-width="1.500" opacity=".75"/></g>`; }
+  // солонка
+  b += `<ellipse cx="200" cy="106" rx="30" ry="9" fill="#5f2a0b" opacity=".55"/><path d="M176 78C174 96 182 108 200 108C218 108 226 96 224 78Z" fill="url(#kg-salt)" stroke="#9b8666" stroke-width="1"/><path d="M177 88C186 92 214 92 223 88" fill="none" stroke="#B3121B" stroke-width="3" stroke-dasharray="3 2"/><ellipse cx="200" cy="78" rx="24" ry="7" fill="#E9DFCD" stroke="#9b8666" stroke-width="1"/><path d="M180 77C188 66 212 66 220 77C214 82 186 82 180 77Z" fill="#fff"/>`;
+  // ---- наличник (viewBox 40 0 440 680, проём 120..400 x 205..577) ----
+  const W = '#FFFBF2', SH = '#D9C7AC', RD = '#B3121B';
+  let n = '';
+  const shutter = x => { let e = `<rect x="${x}" y="196" width="104" height="392" fill="#8C0D15" stroke="#4e070c" stroke-width="3"/><rect x="${x + 8}" y="204" width="88" height="376" fill="${RD}"/>`; [[212, 110], [336, 110], [460, 110]].forEach(([y, h]) => { e += `<rect x="${x + 16}" y="${y}" width="72" height="${h}" fill="none" stroke="#F6E3C6" stroke-width="3"/><g transform="translate(${x + 52} ${y + h / 2})">`; for (let i = 0; i < 8; i++) e += `<path d="M0 0C-7 -10 -7 -22 0 -30C7 -22 7 -10 0 0Z" transform="rotate(${i * 45})" fill="${i % 2 ? '#F3C266' : '#FFF6E6'}"/>`; e += `<circle r="6" fill="#8C0D15"/><circle r="3" fill="#F3C266"/></g>`; [[22, 6], [82, 6], [22, h - 6], [82, h - 6]].forEach(p => { e += `<circle cx="${x + p[0]}" cy="${y + p[1]}" r="3" fill="#F3C266"/>`; }); }); return e; };
+  n += `<g class="shut">${shutter(-64)}${shutter(480)}</g>`;
+  n += `<rect x="118" y="188" width="284" height="20" fill="${W}"/><rect x="118" y="574" width="284" height="16" fill="${W}"/>`;
+  // столбы
+  [62, 400].forEach(x => {
+    n += `<rect x="${x}" y="196" width="58" height="390" fill="${W}" stroke="${SH}" stroke-width="2"/><rect x="${x + 9}" y="206" width="40" height="370" fill="${RD}"/>`;
+    for (let i = 0; i < 8; i++) { const y = 230 + i * 45; n += `<path d="M${x + 29} ${y - 20}L${x + 45} ${y}L${x + 29} ${y + 20}L${x + 13} ${y}Z" fill="${W}"/><path d="M${x + 29} ${y - 10}L${x + 37} ${y}L${x + 29} ${y + 10}L${x + 21} ${y}Z" fill="${RD}"/><circle cx="${x + 29}" cy="${y}" r="3.200" fill="#F3C266"/>`; if (i < 7) n += `<circle cx="${x + 14}" cy="${y + 22}" r="3" fill="#F3C266"/><circle cx="${x + 44}" cy="${y + 22}" r="3" fill="#F3C266"/>`; }
+    n += `<rect x="${x - 6}" y="186" width="70" height="20" fill="${W}" stroke="${SH}" stroke-width="2"/><rect x="${x - 6}" y="572" width="70" height="20" fill="${W}" stroke="${SH}" stroke-width="2"/>`;
+  });
+  // кокошник
+  n += `<path d="M44 176C44 124 104 128 144 104C180 82 214 74 244 34Q254 18 260 6Q266 18 276 34C306 74 340 82 376 104C416 128 476 124 476 176Z" fill="#2c0f04" opacity=".35" transform="translate(5 9)"/><path d="M44 176C44 124 104 128 144 104C180 82 214 74 244 34Q254 18 260 6Q266 18 276 34C306 74 340 82 376 104C416 128 476 124 476 176Z" fill="${W}" stroke="${SH}" stroke-width="2"/><path d="M60 170C64 138 112 140 150 117C186 96 222 88 250 46Q256 37 260 28Q264 37 270 46C298 88 334 96 370 117C408 140 456 138 460 170Z" fill="${RD}"/>`;
+  let sun = ''; for (let i = 0; i <= 14; i++) { const a = PI * i / 14; sun += `<path d="M${(260 - Math.cos(a) * 34).toFixed(1)} ${(170 - Math.sin(a) * 34).toFixed(1)}L${(260 - Math.cos(a - .09) * 78).toFixed(1)} ${(170 - Math.sin(a - .09) * 78).toFixed(1)}A78 78 0 0 1 ${(260 - Math.cos(a + .09) * 78).toFixed(1)} ${(170 - Math.sin(a + .09) * 78).toFixed(1)}Z" fill="${W}"/>`; }
+  n += `<clipPath id="nc"><rect x="60" y="20" width="400" height="150"/></clipPath><g clip-path="url(#nc)">${sun}<circle cx="260" cy="170" r="28" fill="#F3C266"/><circle cx="260" cy="170" r="17" fill="${W}"/><circle cx="260" cy="170" r="8" fill="${RD}"/></g><circle cx="260" cy="68" r="9" fill="${W}"/><circle cx="260" cy="68" r="4" fill="${RD}"/>`;
+  [0, 1].forEach(f => { n += `<g${f ? ' transform="translate(520 0) scale(-1 1)"' : ''} fill="none" stroke="${W}" stroke-width="6" stroke-linecap="round"><path d="M84 158C86 140 112 136 118 150C121 160 106 164 104 154"/><path d="M118 150C134 132 168 134 170 150C171 162 152 162 154 151"/></g><circle cx="${f ? 354 : 166}" cy="122" r="4" fill="#F3C266"/><circle cx="${f ? 376 : 144}" cy="133" r="3.500" fill="#F3C266"/><circle cx="${f ? 400 : 120}" cy="138" r="3" fill="#F3C266"/>`; });
+  // карниз с зубчиками
+  n += `<rect x="40" y="172" width="440" height="22" fill="${W}" stroke="${SH}" stroke-width="2"/>`; for (let x = 48; x < 472; x += 16) n += `<path d="M${x} 194h12l-6 10z" fill="${W}" stroke="${SH}" stroke-width="1"/><rect x="${x + 2}" y="179" width="8" height="8" transform="rotate(45 ${x + 6} 183)" fill="${RD}"/>`;
+  // рама и переплёт
+  n += `<rect x="120" y="205" width="280" height="372" fill="none" stroke="${W}" stroke-width="10"/><rect x="126" y="211" width="268" height="360" fill="none" stroke="${SH}" stroke-width="1.500"/>`;
+  // подоконник и кружево
+  n += `<rect x="40" y="586" width="440" height="22" fill="${W}" stroke="${SH}" stroke-width="2"/><path d="M46 597H474" stroke="${RD}" stroke-width="3" stroke-dasharray="7 5"/><path d="M52 608H468V626`; for (let i = 0; i < 13; i++) n += `q-16 ${i === 6 ? 60 : 30} -32 0`; n += `V608Z" fill="${W}" stroke="${SH}" stroke-width="2"/>`;
+  for (let i = 0; i < 13; i++) n += `<circle cx="${68 + i * 32}" cy="622" r="5.500" fill="${RD}"/><circle cx="${68 + i * 32}" cy="${i === 6 ? 642 : 633}" r="2.500" fill="${RD}"/>` + (i < 12 ? `<path d="M${84 + i * 32} 612l4 6-4 6-4-6z" fill="${RD}"/>` : '');
+  document.getElementById('nalichnik').innerHTML = n;
+  // ---- свет в окне, пока нет фото ----
+  let s = `<defs><radialGradient id="wg" cx=".5" cy=".42" r=".7"><stop offset="0" stop-color="#FFEFC2"/><stop offset=".5" stop-color="#F3BE6A"/><stop offset="1" stop-color="#9C5220"/></radialGradient><linearGradient id="cu" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#EFE3CF"/><stop offset="1" stop-color="#FFFDF8"/></linearGradient></defs><rect width="280" height="372" fill="url(#wg)"/>`;
+  [0, 1].forEach(f => { let e = `<path d="M0 0H128C112 110 70 190 22 236C40 280 44 330 40 372H0Z" fill="url(#cu)"/>`; for (let i = 0; i < 4; i++) e += `<path d="M${18 + i * 26} 0C${16 + i * 22} 110 ${10 + i * 9} 190 ${6 + i * 4} 236" fill="none" stroke="#C9B390" stroke-width="1.400" opacity=".6"/>`; for (let i = 0; i < 10; i++) { const t = i / 9, x = 124 - t * t * 20 - t * 82, y = 20 + t * 212; e += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="3.600" fill="${RD}"/>`; } e += `<path d="M6 226L38 232L34 250L4 246Z" fill="${RD}"/>`; s += `<g${f ? ' transform="translate(280 0) scale(-1 1)"' : ''}>${e}</g>`; });
+  s += `<path d="M0 0H280V26`; for (let i = 0; i < 10; i++) s += `q-14 18 -28 0`; s += `Z" fill="#FFFDF8" stroke="#D9C7AC"/>`; for (let i = 0; i < 10; i++) s += `<circle cx="${14 + i * 28}" cy="24" r="3" fill="${RD}"/>`;
+  s += `<g text-anchor="middle" font-family="'Yeseva One',Monomakh,Georgia,serif" font-size="35" fill="#8C0D15"><text x="140" y="176">Артём</text><text x="140" y="201" font-size="22">и</text><text x="140" y="230">София</text></g>`;
+  // герань
+  [[94, .88], [188, .8]].forEach(([x, z]) => { let e = `<path d="M-26 -44H26L19 0H-19Z" fill="#A8481F"/><path d="M-30 -52H30V-40H-30Z" fill="#C4602D"/><path d="M-19 -22H19" stroke="#FFF2DF" stroke-width="3" stroke-dasharray="4 3"/>`; [[-30, -72], [28, -74], [-14, -84], [14, -88], [0, -70], [-36, -90], [36, -92]].forEach(([a, c]) => { e += `<path d="M0 -50L${a} ${c}" stroke="#4E6B2E" stroke-width="2.500"/><circle cx="${a}" cy="${c}" r="13" fill="#5E7F36"/><circle cx="${a - 3}" cy="${c - 4}" r="8" fill="#789A45"/>`; }); [[-22, -112], [20, -118], [0, -104]].forEach(([a, c]) => { e += `<path d="M0 -60L${a} ${c}" stroke="#4E6B2E" stroke-width="2.500"/>`; for (let i = 0; i < 7; i++) { const t = i * .9; e += `<circle cx="${(a + Math.cos(t) * 10).toFixed(1)}" cy="${(c + Math.sin(t) * 8).toFixed(1)}" r="6.500" fill="${i % 2 ? '#D22A2E' : '#B3121B'}"/>`; } }); s += `<g transform="translate(${x} 366) scale(${z})">${e}</g>`; });
+  document.getElementById('window-scene').innerHTML = s;
+  document.getElementById('defs').innerHTML = k + `<symbol id="karavai" viewBox="0 0 400 276">${b}</symbol>`;
+}
+
+/* ======================= СТРАНИЦА ======================= */
+{
+  const $ = id => document.getElementById(id);
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const KEY = 'wedding-15-08-2027-rsvp';
+  const pl = (n, f) => { const a = n % 10, b = n % 100; return (a === 1 && b !== 11) ? f[0] : (a >= 2 && a <= 4 && (b < 12 || b > 14)) ? f[1] : f[2]; };
+
+  if (!reduce && !document.hidden) { $('hero').classList.add('sew'); setTimeout(() => $('hero').classList.remove('sew'), 2600); }
+
+  /* ---------- меню ---------- */
+  const bar = $('bar'), mb = $('menu-btn');
+  const menu = o => { bar.classList.toggle('open', o); mb.setAttribute('aria-expanded', String(o)); mb.setAttribute('aria-label', o ? 'Закрыть меню' : 'Открыть меню'); };
+  mb.addEventListener('click', () => menu(!bar.classList.contains('open')));
+  $('nav').addEventListener('click', () => menu(false));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && bar.classList.contains('open')) { menu(false); mb.focus(); } });
+  document.addEventListener('click', e => { if (!bar.contains(e.target)) menu(false); });
+
+  /* ---------- музыка ---------- */
+  let playMusic = () => {};
+  if (CONFIG.MUSIC) {
+    const btn = $('sound'), hint = $('sound-hint'), audio = new Audio();
+    let broken = false, on = false, userOff = false;
+    audio.loop = true; audio.preload = 'metadata';
+    try { audio.volume = Math.max(0, Math.min(1, CONFIG.MUSIC_VOLUME)); } catch (e) {}
+    const paint = () => { const p = !audio.paused; btn.classList.toggle('off', !p); btn.setAttribute('aria-pressed', String(p)); btn.setAttribute('aria-label', p ? 'Выключить музыку' : 'Включить музыку'); };
+    audio.addEventListener('error', () => { broken = true; btn.hidden = true; hint.hidden = true; });
+    audio.addEventListener('loadedmetadata', () => { if (!broken) { btn.hidden = false; hint.hidden = false; } });
+    audio.addEventListener('play', () => { btn.hidden = false; paint(); });
+    audio.addEventListener('pause', paint);
+    audio.src = CONFIG.MUSIC;
+    const play = () => { on = true; audio.play().catch(() => { on = false; }); };
+    playMusic = () => { if (!broken && !userOff && !on) play(); };
+    btn.addEventListener('click', () => { if (audio.paused) { userOff = false; play(); } else { userOff = true; on = false; audio.pause(); } });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) audio.pause(); else if (on) audio.play().catch(() => {}); });
+  }
+  $('open').addEventListener('click', () => { playMusic(); $('invite').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); });
+
+  /* ---------- фото пары ---------- */
+  if (CONFIG.COUPLE_PHOTO) { const img = $('couple'); img.addEventListener('load', () => { img.hidden = false; $('window-scene').style.display = 'none'; }); img.src = CONFIG.COUPLE_PHOTO; }
+
+  /* ---------- календарь ---------- */
+  {
+    const cal = $('cal'), add = (t, c) => { const s = document.createElement('span'); s.textContent = t; if (c) s.className = c; cal.appendChild(s); return s; };
+    ['пн', 'вт', 'ср', 'чт', 'пт', 'сб', 'вс'].forEach(d => add(d, 'wd'));
+    const offset = (new Date(2027, 7, 1).getDay() + 6) % 7;
+    for (let i = 0; i < offset; i++) add('');
+    for (let d = 1; d <= 31; d++) { const col = (offset + d - 1) % 7, s = add(d, d === 15 ? 'day' : (col > 4 ? 'we' : '')); if (d === 15) s.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 62 56" aria-hidden="true"><path d="M31 54C12 40 2 30 2 17C2 7 10 2 17 2C24 2 29 6 31 11C33 6 38 2 45 2C52 2 60 7 60 17C60 30 50 40 31 54Z" fill="#B3121B"/><path d="M31 48C16 37 7 28 7 18C7 11 12 7 18 7C24 7 28 12 31 18C34 12 38 7 44 7C50 7 55 11 55 18C55 28 46 37 31 48Z" fill="none" stroke="#FFE2D2" stroke-width="1.400" stroke-dasharray="3 2.500"/></svg>'); }
+    const z = t => new Date(t).toISOString().replace(/[-:]|\.\d{3}/g, '');
+    const note = 'Начало в 17:00. Дресс-код: в русском стиле.';
+    $('gcal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(EVENT.title) + '&dates=' + z(EVENT.start) + '/' + z(EVENT.end) + '&location=' + encodeURIComponent(EVENT.place) + '&details=' + encodeURIComponent(note);
+    $('ics').addEventListener('click', () => {
+      const esc = s => s.replace(/([,;\\])/g, '\\$1');
+      const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//wedding//ru', 'BEGIN:VEVENT', 'UID:artem-sofia-20270815', 'DTSTAMP:' + z(Date.now()), 'DTSTART:' + z(EVENT.start), 'DTEND:' + z(EVENT.end), 'SUMMARY:' + esc(EVENT.title), 'LOCATION:' + esc(EVENT.place), 'DESCRIPTION:' + esc(note), 'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc('Завтра ' + EVENT.title.toLowerCase().replace('артёма', 'Артёма').replace('софии', 'Софии')), 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' })); a.download = 'svadba-artem-sofia.ics'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    });
+  }
+
+  /* ---------- адрес ---------- */
+  $('copy').addEventListener('click', async () => {
+    const b = $('copy'), t = $('addr').textContent.replace(/\u00a0/g, ' '); let ok = true;
+    try { await navigator.clipboard.writeText(t); } catch (e) { try { const r = document.createRange(); r.selectNodeContents($('addr')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); ok = document.execCommand('copy'); } catch (e2) { ok = false; } }
+    b.textContent = ok ? 'Адрес скопирован' : 'Не получилось скопировать'; setTimeout(() => { b.textContent = 'Скопировать адрес'; }, 2400);
+  });
+
+  /* ---------- обратный отсчёт ---------- */
+  {
+    const set = (id, v) => { if ($(id).textContent !== String(v)) $(id).textContent = v; };
+    const tick = () => {
+      const diff = EVENT.start - Date.now();
+      if (diff <= 0) { const box = $('count'); if (diff > -864e5) { $('count-title').textContent = 'Сегодня наш день!'; box.querySelector('.count-row').hidden = true; } else box.hidden = true; return; }
+      const s = Math.floor(diff / 1e3), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), q = s % 60;
+      set('cd-d', d); set('cd-h', h); set('cd-m', m); set('cd-s', q);
+      set('cl-d', pl(d, ['день', 'дня', 'дней'])); set('cl-h', pl(h, ['час', 'часа', 'часов'])); set('cl-m', pl(m, ['минута', 'минуты', 'минут'])); set('cl-s', pl(q, ['секунда', 'секунды', 'секунд']));
+    };
+    tick(); setInterval(tick, 1000);
+  }
+
+  /* ---------- ответ гостя ---------- */
+  {
+    const form = $('rsvp'), status = $('status'), btn = $('send'), nameEl = $('g-name'), phoneEl = $('g-phone'), wishEl = $('g-wish');
+    const gField = $('guests-field'), gOut = $('g-count'), gMinus = $('g-minus'), gPlus = $('g-plus');
+    const say = (text, cls) => { status.textContent = text; status.className = 'status ' + (cls || ''); };
+    let guests = 1;
+    const setGuests = n => { guests = Math.max(1, Math.min(10, n)); gOut.textContent = guests; gMinus.disabled = guests <= 1; gPlus.disabled = guests >= 10; };
+    gMinus.addEventListener('click', () => setGuests(guests - 1)); gPlus.addEventListener('click', () => setGuests(guests + 1)); setGuests(1);
+    const answer = () => { const c = form.querySelector('input[name=answer]:checked'); return c ? c.value : ''; };
+    const sync = () => { const y = answer() === 'Приду'; gField.hidden = !y; $('wish-field').hidden = !y; };
+    form.querySelectorAll('input[name=answer]').forEach(r => r.addEventListener('change', () => { sync(); say(''); }));
+    [nameEl, phoneEl].forEach(el => el.addEventListener('input', () => { el.removeAttribute('aria-invalid'); say(''); }));
+    const bad = (el, t) => { say(t, 'err'); el.setAttribute('aria-invalid', 'true'); el.focus(); };
+    const finish = (name, ans) => {
+      $('done-text').textContent = ans === 'Приду' ? name + ', ждём вас 15 августа в 17:00.' : name + ', жаль, что не получится. Спасибо, что предупредили.';
+      say(''); form.classList.add('is-done');
+    };
+    $('rsvp-edit').addEventListener('click', () => { form.classList.remove('is-done'); nameEl.focus(); });
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (saved && saved.name) {
+        nameEl.value = saved.name; phoneEl.value = saved.phone || ''; wishEl.value = saved.wish || '';
+        form.querySelectorAll('input[name=answer]').forEach(r => { r.checked = r.value === saved.answer; });
+        setGuests(saved.guests || 1); sync(); finish(saved.name, saved.answer);
+      }
+    } catch (e) {}
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const name = nameEl.value.trim(), phone = phoneEl.value.trim(), ans = answer(), wish = wishEl.value.trim();
+      if (name.length < 2) return bad(nameEl, 'Напишите, пожалуйста, ваше имя.');
+      if (phone.replace(/\D/g, '').length < 10) return bad(phoneEl, 'Проверьте номер телефона: в нём должно быть не меньше 10 цифр.');
+      if (!ans) { say('Отметьте, пожалуйста, придёте ли вы.', 'err'); $('a-yes').focus(); return; }
+      const coming = ans === 'Приду';
+      const text = (coming ? '✅ ' : '❌ ') + name + '\n' + ans + (coming ? '\nГостей: ' + guests : '') + '\nТелефон: ' + phone + (coming && wish ? '\nПожелания: ' + wish : '');
+      if (!CONFIG.RSVP_URL) {
+        if (CONFIG.WHATSAPP) { window.open('https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent(EVENT.title + '\n' + text), '_blank', 'noopener'); say('Открыли WhatsApp. Осталось нажать там «Отправить».', 'ok'); }
+        else say('Ответ не отправлен: форма ещё не подключена к Telegram.', 'err');
+        return;
+      }
+      btn.disabled = true; say('Отправляем…');
+      try {
+        const res = await fetch(CONFIG.RSVP_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ event: EVENT.title, name, phone, answer: ans, guests: coming ? guests : 0, wish: coming ? wish : '', text }) });
+        if (!res.ok) throw new Error(res.status);
+        try { localStorage.setItem(KEY, JSON.stringify({ name, phone, answer: ans, guests, wish })); } catch (err) {}
+        finish(name, ans);
+      } catch (err) { say('Не получилось отправить. Проверьте интернет и попробуйте ещё раз.', 'err'); }
+      finally { btn.disabled = false; }
+    });
+  }
+
+  /* ---------- фото: готовые снимки и загрузка от гостей ---------- */
+  {
+    const box = $('gallery'), note = $('photos-note');
+    CONFIG.PHOTOS.forEach((src, i) => { const img = new Image(); img.loading = 'lazy'; img.alt = 'Фото со свадьбы ' + (i + 1); img.src = src; box.appendChild(img); });
+    if (CONFIG.UPLOAD_PREVIEW || Date.now() >= EVENT.start) {
+      const up = $('uploader'), input = $('ph-files'), list = $('ph-thumbs'), send = $('ph-send'), st = $('ph-status'), nameEl = $('ph-name'), nameField = $('ph-name-field');
+      const MAX = 10; let files = [];
+      const say = (text, cls) => { st.textContent = text; st.className = 'status ' + (cls || ''); };
+      up.hidden = false; note.textContent = 'Поделитесь с нами снимками, которые вы сделали на празднике. Мы получим их сразу.';
+      try { const saved = JSON.parse(localStorage.getItem(KEY) || 'null'); if (saved && saved.name) nameEl.value = saved.name; } catch (e) {}
+      const render = () => {
+        list.textContent = '';
+        files.forEach((f, i) => { const li = document.createElement('li'), img = new Image(), b = document.createElement('button'); img.alt = 'Фото ' + (i + 1); img.src = f.url; b.type = 'button'; b.setAttribute('aria-label', 'Убрать фото ' + (i + 1)); b.addEventListener('click', () => { URL.revokeObjectURL(f.url); files.splice(i, 1); render(); }); li.append(img, b); list.appendChild(li); });
+        send.hidden = nameField.hidden = !files.length; send.textContent = 'Отправить ' + files.length + ' фото';
+      };
+      input.addEventListener('change', () => {
+        const picked = [...input.files].filter(f => /^image\//.test(f.type) || /\.(jpe?g|png|webp|heic|heif)$/i.test(f.name)), room = MAX - files.length;
+        picked.slice(0, room).forEach(f => files.push({ file: f, url: URL.createObjectURL(f) }));
+        say(picked.length > room ? 'За один раз можно отправить до ' + MAX + ' фото. Остальные добавьте следующей отправкой.' : ''); input.value = ''; render();
+      });
+      const shrink = async file => {
+        try {
+          const bmp = await createImageBitmap(file), q = Math.min(1, 2560 / Math.max(bmp.width, bmp.height));
+          if (q === 1 && file.size < 4e6 && /jpe?g|png|webp/i.test(file.type)) return file;
+          const c = document.createElement('canvas'); c.width = Math.round(bmp.width * q); c.height = Math.round(bmp.height * q); c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+          return (await new Promise(r => c.toBlob(r, 'image/jpeg', .88))) || file;
+        } catch (e) { return file; }
+      };
+      send.addEventListener('click', async () => {
+        if (!files.length) return;
+        const photoUrl = CONFIG.PHOTO_URL || CONFIG.RSVP_URL;
+        if (!photoUrl) { say('Фото не отправлены: загрузка ещё не подключена к Telegram.', 'err'); return; }
+        send.disabled = true; const total = files.length, left = []; let ok = 0;
+        for (const f of files.slice()) {
+          say('Отправляем ' + (ok + left.length + 1) + ' из ' + total + '…');
+          try {
+            const blob = await shrink(f.file), body = new FormData();
+            body.append('event', EVENT.title); body.append('name', nameEl.value.trim()); body.append('photo', blob, blob === f.file ? (f.file.name || 'photo.jpg') : (f.file.name || 'photo').replace(/\.[^.]+$/, '') + '.jpg');
+            const res = await fetch(photoUrl, { method: 'POST', body }); if (!res.ok) throw new Error(res.status);
+            ok++; URL.revokeObjectURL(f.url);
+          } catch (e) { left.push(f); }
+        }
+        files = left; render(); send.disabled = false;
+        if (left.length) say((ok ? 'Отправили ' + ok + ' из ' + total + '. ' : '') + 'Остальные не ушли: проверьте интернет и нажмите «Отправить» ещё раз.', 'err');
+        else say('Спасибо! Мы получили ваши фото: ' + ok + '.', 'ok');
+      });
+    }
+  }
+}
+</script>
+</body>
+</html>
